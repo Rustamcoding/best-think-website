@@ -1,7 +1,7 @@
 {
   "source": "https://taxes.gov.az/az/page/reqemsal-iqtisadiyyat-uzre-vergitutma",
-  "updatedAt": "2026-11-30T14:49:44.494Z",
-  "checkedAt": "2026-12-09T06:21:04.780Z",
+  "updatedAt": "2026-12-09T21:58:16.583Z",
+  "checkedAt": "2026-12-09T21:58:16.583Z",
   "entries": [
     {
       "number": 1,
@@ -158,6 +158,24 @@
       "company": "GoDaddy.com LLC",
       "country": "Amerika Birləşmiş Ştatları",
       "registrationDate": "01.12.2026"
+    },
+    {
+      "number": 27,
+      "company": "Facebook Payments International Limited",
+      "country": "İrlandiya",
+      "registrationDate": "04.01.2027"
+    },
+    {
+      "number": 28,
+      "company": "Meta Platforms Technologies Ireland Limited",
+      "country": "İrlandiya",
+      "registrationDate": "04.01.2027"
+    },
+    {
+      "number": 29,
+      "company": "Meta Platforms Ireland Limited",
+      "country": "İrlandiya",
+      "registrationDate": "04.01.2027"
     }
   ]
 }
