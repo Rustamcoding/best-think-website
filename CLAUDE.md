@@ -59,6 +59,7 @@ Mənbə: ChatGPT-dən təhvil sənədi (7 noyabr 2026). Kodla uyğun gəlməyən
 - **E-poçt:** `info@besthink.az` → ImprovMX (pulsuz) vasitəsilə istifadəçinin Gmail-inə yönləndirilir. DNS Smarthost.az-dadır (MX: mx1/mx2.improvmx.com, TXT SPF). DNS xidmətinin bitmə tarixi 16-01-2027. A sətirlərinə (GitHub Pages) toxunma.
 - **Google üçün şirkət məlumatı:** `index.html`-də `application/ld+json` (AccountingService): ad, telefon, e-poçt, ünvan, iş saatları (B.e.–Cümə 09:00–18:00), Instagram. Poçt indeksi məlum deyil — əlavə edilməyib.
 - **Google işarələri (06.12.2026):** `xidmetlerimiz.html`-də FAQPage (sual-cavablardan), hər bloq məqaləsində NewsArticle `application/ld+json`. Yeni məqalə və ya yeni sual-cavab əlavə edəndə bu bloku da əlavə et/yenilə.
+- **Ayrı xidmət səhifələri (11.12.2026, canlıya hələ göndərilməyib — `claude/happy-hamilton-r4egwh` qolunda):** `vergi-ucotu.html`, `muhasibat-ucotu.html`, `kadr-karguzarligi.html`, `huquq-xidmetleri.html`, `meslehet-xidmetleri.html`, `diger-xidmetler.html`. Mətn və FAQ `xidmetlerimiz.html`-dən götürülüb (orada dəyişsə, burada da dəyiş). Hər birində öz başlığı, təsviri, Service + BreadcrumbList + FAQPage işarələri var. Menyuda “Xidmətlərimiz” altında açılan siyahı (`header.html`, stil `style.css` sonunda), ana səhifə kartlarında və footerdə keçidlər bu səhifələrə aparır. `xidmetlerimiz.html` ümumi səhifə kimi qalır.
 - `script.js` və ya `style.css` dəyişəndə bütün səhifələrdəki `?v=` versiya yazısını yenilə, yoxsa ziyarətçilər köhnə faylı görər.
 
 ## Ana səhifənin yeni ilk ekranı (canlıda, 23.11.2026)
