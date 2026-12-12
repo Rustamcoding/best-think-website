@@ -8,23 +8,13 @@
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     section.classList.add('wf-motion');
-    const dot = document.createElement('span');
-    dot.className = 'wf-dot';
-    dot.setAttribute('aria-hidden', 'true');
-    // Nöqtə kartların siyahısının içinə yox, yanına qoyulur ki, kartların rəng qaydaları pozulmasın
-    const holder = list.parentElement;
-    holder.style.position = 'relative';
-    holder.appendChild(dot);
-    const placeDot = () => { dot.style.top = (list.offsetTop + 73) + 'px'; };
-    placeDot();
-    window.addEventListener('resize', placeDot, { passive: true });
 
-    cards.forEach((card, i) => card.style.setProperty('--wf-delay', (i * 160) + 'ms'));
+    cards.forEach((card, i) => card.style.setProperty('--wf-delay', (i * 176) + 'ms'));
 
     const play = () => {
         section.classList.add('wf-play');
         cards.forEach((card, i) => {
-            setTimeout(() => card.classList.add('wf-active'), reduced ? 0 : 450 + i * 620);
+            setTimeout(() => card.classList.add('wf-active'), reduced ? 0 : 495 + i * 682);
         });
     };
 
