@@ -9,12 +9,12 @@
 
     section.classList.add('wf-motion');
 
-    cards.forEach((card, i) => card.style.setProperty('--wf-delay', (i * 176) + 'ms'));
+    cards.forEach((card, i) => card.style.setProperty('--wf-delay', (i * 194) + 'ms'));
 
     const play = () => {
         section.classList.add('wf-play');
         cards.forEach((card, i) => {
-            setTimeout(() => card.classList.add('wf-active'), reduced ? 0 : 495 + i * 682);
+            setTimeout(() => card.classList.add('wf-active'), reduced ? 0 : 545 + i * 750);
         });
     };
 
