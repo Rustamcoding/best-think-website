@@ -192,13 +192,18 @@ async function loadFooter() {
     }
 
     try {
-        const response = await fetch('/footer.html?v=20261211-services');
+        const response = await fetch('/footer.html?v=20261221-perf');
 
         if (!response.ok) {
             throw new Error(`footer.html yüklənmədi: ${response.status}`);
         }
 
         footer.outerHTML = await response.text();
+        // Footerdəki tennis şəkli yalnız ana səhifədə yüklənir (digər səhifələrdə gizli olduğu üçün boşuna yüklənməsin)
+        if (document.body.classList.contains('home-v2')) {
+            const footerPhoto = document.querySelector('.footer-v2 .fv-photo img[data-src]');
+            if (footerPhoto) footerPhoto.src = footerPhoto.dataset.src;
+        }
         initializeFooterContactForm();
         initializeFooterQuoteForm();
     }
