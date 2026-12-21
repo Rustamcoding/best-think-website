@@ -66,7 +66,8 @@ Mənbə: ChatGPT-dən təhvil sənədi (7 noyabr 2026). Kodla uyğun gəlməyən
 ## Sürət və yoxlama qeydləri (21.12.2026)
 - Ana səhifədəki 4 hərəkətli mərhələ şəkli artıq yüngül `.webp`-dir (`assets/home-workflow-0*-animated-*.webp`); köhnə `.gif` faylları saxlanılıb, qoşulmur.
 - Footerin tennis şəkli (`data-src`) yalnız ana səhifədə (`body.home-v2`) yüklənir (`script.js` → `loadFooter`).
-- Bloqda “rəqabət” kartının portreti `assets/blog-reqabet-portret.webp` — mənbə Vikipediya Commons, lisenziya CC BY 4.0, müəllif “Azərbaycan Respublikası Prezidentinin Mətbuat Xidməti” (president.az). Lisenziya müəllifin göstərilməsini tələb edir; saytda hələ göstərilməyib — istifadəçi ilə həll edilməlidir.
+- Güzəşt bannerinin tarixi (`index.html`, `service-offer-discount`, iki yer): 31.12.2026 → istifadəçinin qərarı ilə 31.03.2027; növbəti yeniləmə vaxtı istifadəçidən soruşulmalıdır.
+- Bloqda “rəqabət” kartının portreti `assets/blog-reqabet-portret.webp` — mənbə Vikipediya Commons, lisenziya CC BY 4.0, müəllif “Azərbaycan Respublikası Prezidentinin Mətbuat Xidməti” (president.az). Lisenziya müəllifin göstərilməsini tələb edir; qeyd kartda şəklin altındadır (`.blog-photo-credit`, `blog-view.css`) — silmə.
 - `haqqimizda.html`-in əsas başlığı H1-dir (görünüşü H2 ilə eyni, `.section-head-title`).
 
 ## Ana səhifənin yeni ilk ekranı (canlıda, 23.11.2026)
