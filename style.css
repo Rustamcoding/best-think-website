@@ -4189,3 +4189,21 @@ body.footer-contact-open{overflow:hidden}
 
 /* Səhifənin əsas başlığı (H1) bölmə başlığı kimi görünür — "Haqqımızda" */
 .section-head h1.section-head-title{margin:5px 0;font-size:35px;line-height:1.15}
+
+
+/* =========================================
+   2-ci mərhələ (21.12.2026): oxunaqlıq və telefonda basma rahatlığı
+   ========================================= */
+/* Ensiz kartlarda mətn iki kənardan düzləşdirilmir (sözlər arasında böyük boşluq yaranırdı); məqalələr istisnadır */
+.home-workflow-copy p{text-align:left}
+
+/* Menyu düyməsi: görünüşü dəyişmədən basma sahəsi böyüdülür */
+@media(max-width:1050px){
+  .menu-btn{position:relative}
+  .menu-btn::after{content:"";position:absolute;inset:-9px -7px}
+}
+@media(max-width:600px){
+  .service-card-link,.service-page-link{padding:9px 0}
+  .service-card summary{padding:8px 0}
+  .industry summary{padding:8px 0;margin:-8px 0}
+}

@@ -94,8 +94,10 @@ body.home-v2 #site-header:not(.is-compact) .menu-btn{color:#fff}
   .hero-v2-phone{display:none}
 }
 
-@media(max-width:400px){
+@media(max-width:360px){
   .hero-v2-kicker{font-size:10px;letter-spacing:.08em}
+}
+@media(max-width:400px){
   .hero-v2 h1{font-size:32px}
   .hero-v2-motto{font-size:17px}
 }
