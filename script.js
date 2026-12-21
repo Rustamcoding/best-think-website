@@ -192,7 +192,7 @@ async function loadFooter() {
     }
 
     try {
-        const response = await fetch('/footer.html?v=20261221-perf');
+        const response = await fetch('/footer.html?v=20261221-ui');
 
         if (!response.ok) {
             throw new Error(`footer.html yüklənmədi: ${response.status}`);

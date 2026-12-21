@@ -82,3 +82,11 @@
 body:not(.home-v2) .footer-v2 .fv-photo{display:none}
 body:not(.home-v2) .footer-v2 .fv-in{border-top:1px solid #e2e8f0}
 body:not(.home-v2) .footer-v2 .fv-mid{padding-top:56px}
+
+/* Telefon: footer keçidləri basmaq üçün rahat olsun (hündürlük ~36px) */
+@media(max-width:900px){
+  .footer-v2 .fv-col a,
+  .footer-v2 .fv-col span{margin:0;padding:7px 0}
+  .footer.footer-v2 .fv-col .footer-quote-trigger{margin:0!important;padding:7px 0!important}
+  .footer-v2 .fv-col h4{margin-bottom:8px}
+}
