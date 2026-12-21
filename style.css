@@ -4151,3 +4151,38 @@ body.footer-contact-open{overflow:hidden}
   #site-header.is-compact .header-cta{padding:7px 8px;font-size:11px}
   #site-header.is-compact .menu-btn{font-size:22px}
 }
+
+/* =========================================
+   XİDMƏTLƏR: MENYUDA ALT SİYAHI VƏ AYRI XİDMƏT SƏHİFƏLƏRİ
+   ========================================= */
+.nav-services{position:relative;display:flex;align-items:center}
+.nav-services-link{display:inline-flex;align-items:center;gap:6px}
+.nav-services-link::after{content:"";width:6px;height:6px;margin-top:-3px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55}
+.nav-services-menu{position:absolute;top:100%;left:50%;z-index:1001;display:none;flex-direction:column;min-width:230px;margin-top:10px;padding:8px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 18px 40px #0d1f3a1f;transform:translateX(-50%)}
+.nav-services-menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.nav-services:hover .nav-services-menu,.nav-services:focus-within .nav-services-menu{display:flex}
+.header .nav nav .nav-services-menu a{padding:9px 12px;border-radius:9px;color:var(--text);font-size:14px;font-weight:600;white-space:nowrap}
+.header .nav nav .nav-services-menu a:hover,.header .nav nav .nav-services-menu a.active{background:var(--pale);color:var(--blue)}
+@media(max-width:1050px){
+  .nav-services{flex-direction:column;align-items:flex-start}
+  .nav-services-link::after{display:none}
+  .nav-services-menu{position:static;display:flex;min-width:0;margin:8px 0 0 2px;padding:0 0 0 12px;border:0;border-left:2px solid var(--line);border-radius:0;background:none;box-shadow:none;transform:none}
+  .nav-services-menu::before{display:none}
+  .header .nav nav .nav-services-menu a{padding:5px 8px;font-size:14px}
+}
+
+.service-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px;color:var(--muted);font-size:14px}
+.service-breadcrumb a{color:var(--blue);font-weight:600}
+.service-breadcrumb a:hover{text-decoration:underline}
+.service-breadcrumb [aria-current]{color:var(--text);font-weight:600}
+.service-single-page .section-head{text-align:center}
+.service-other-links{margin-top:34px;padding:24px;border:1px solid var(--line);border-radius:22px;background:#fff}
+.service-other-links h2{margin:0 0 14px;font-size:20px;line-height:1.2}
+.service-other-links div{display:flex;flex-wrap:wrap;gap:10px}
+.service-other-links a{padding:9px 15px;border:1px solid #cbd9eb;border-radius:999px;color:var(--navy);font-size:14px;font-weight:600;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.service-other-links a:hover{border-color:var(--blue);background:var(--pale);color:var(--blue)}
+.service-other-links a.service-other-links-all{border-color:var(--blue);color:var(--blue)}
+.service-page-link,.service-card-link{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:700;font-size:14px}
+.service-page-link:hover,.service-card-link:hover{text-decoration:underline}
+.service-story-copy .service-page-link{margin-top:4px}
+.service-card .service-card-link{margin-top:14px}

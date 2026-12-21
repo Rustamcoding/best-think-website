@@ -21,8 +21,8 @@ async function loadHeader() {
         const isBlogArticle = window.location.pathname.includes('/Bloglar/');
 
 const headerPath = isBlogArticle
-    ? '../header.html?v=20261123-hero-v2'
-    : './header.html?v=20261123-hero-v2';
+    ? '../header.html?v=20261211-services'
+    : './header.html?v=20261211-services';
 
 const response = await fetch(headerPath);
 
@@ -130,6 +130,11 @@ const response = await fetch(headerPath);
 
         });
 
+        const servicePages = ['vergi-ucotu.html', 'muhasibat-ucotu.html', 'kadr-karguzarligi.html', 'huquq-xidmetleri.html', 'meslehet-xidmetleri.html', 'diger-xidmetler.html'];
+        if (servicePages.includes(currentPage)) {
+            document.querySelector('.nav .nav-services-link')?.classList.add('active');
+        }
+
 
         /* =========================================
            MOBİL MENYU
@@ -187,7 +192,7 @@ async function loadFooter() {
     }
 
     try {
-        const response = await fetch('/footer.html?v=20261125-footer-v2c');
+        const response = await fetch('/footer.html?v=20261211-services');
 
         if (!response.ok) {
             throw new Error(`footer.html yüklənmədi: ${response.status}`);

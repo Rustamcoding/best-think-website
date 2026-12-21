@@ -29,7 +29,7 @@
     const categoryFor = pathname => {
         const path = pathname.toLocaleLowerCase('az');
         if (path.includes('/bloglar/') || path.endsWith('/blog.html')) return 'Bloq';
-        if (path.endsWith('/xidmetlerimiz.html')) return 'Xidmətlər';
+        if (path.endsWith('/xidmetlerimiz.html') || ['/vergi-ucotu.html', '/muhasibat-ucotu.html', '/kadr-karguzarligi.html', '/huquq-xidmetleri.html', '/meslehet-xidmetleri.html', '/diger-xidmetler.html'].some(page => path.endsWith(page))) return 'Xidmətlər';
         if (path.endsWith('/xidmet-ehatemiz.html')) return 'Fəaliyyət sahələri';
         if (path.endsWith('/faydali-melumatlar.html') || path.endsWith('/qeyri-rezidentler.html')) return 'Faydalı məlumatlar';
         if (path.endsWith('/proqramlar.html') || path.endsWith('/kalkulyator.html')) return 'Alətlər';

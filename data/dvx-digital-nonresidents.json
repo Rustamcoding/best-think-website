@@ -1,7 +1,7 @@
 {
   "source": "https://taxes.gov.az/az/page/reqemsal-iqtisadiyyat-uzre-vergitutma",
-  "updatedAt": "2026-11-02T17:42:38.868Z",
-  "checkedAt": "2026-11-23T11:40:40.278Z",
+  "updatedAt": "2026-12-09T21:58:16.583Z",
+  "checkedAt": "2026-12-21T06:46:08.803Z",
   "entries": [
     {
       "number": 1,
@@ -146,6 +146,36 @@
       "company": "Appcharge Ltd.",
       "country": "İsrail",
       "registrationDate": "01.11.2026"
+    },
+    {
+      "number": 25,
+      "company": "Microsoft Ireland Operations Limited",
+      "country": "İrlandiya",
+      "registrationDate": "01.12.2026"
+    },
+    {
+      "number": 26,
+      "company": "GoDaddy.com LLC",
+      "country": "Amerika Birləşmiş Ştatları",
+      "registrationDate": "01.12.2026"
+    },
+    {
+      "number": 27,
+      "company": "Facebook Payments International Limited",
+      "country": "İrlandiya",
+      "registrationDate": "04.01.2027"
+    },
+    {
+      "number": 28,
+      "company": "Meta Platforms Technologies Ireland Limited",
+      "country": "İrlandiya",
+      "registrationDate": "04.01.2027"
+    },
+    {
+      "number": 29,
+      "company": "Meta Platforms Ireland Limited",
+      "country": "İrlandiya",
+      "registrationDate": "04.01.2027"
     }
   ]
 }
