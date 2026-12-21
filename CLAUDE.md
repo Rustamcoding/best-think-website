@@ -62,6 +62,12 @@ Mənbə: ChatGPT-dən təhvil sənədi (7 noyabr 2026). Kodla uyğun gəlməyən
 - **Ayrı xidmət səhifələri (canlıda, 12.12.2026):** `vergi-ucotu.html`, `muhasibat-ucotu.html`, `kadr-karguzarligi.html`, `huquq-xidmetleri.html`, `meslehet-xidmetleri.html`, `diger-xidmetler.html`. Mətn və FAQ `xidmetlerimiz.html`-dən götürülüb (orada dəyişsə, burada da dəyiş). Hər birində öz başlığı, təsviri, Service + BreadcrumbList + FAQPage işarələri var. Menyuda “Xidmətlərimiz” altında açılan siyahı (`header.html`, stil `style.css` sonunda), ana səhifə kartlarında və footerdə keçidlər bu səhifələrə aparır. `xidmetlerimiz.html` ümumi səhifə kimi qalır.
 - `script.js` və ya `style.css` dəyişəndə bütün səhifələrdəki `?v=` versiya yazısını yenilə, yoxsa ziyarətçilər köhnə faylı görər.
 
+## Sürət və yoxlama qeydləri (21.12.2026)
+- Ana səhifədəki 4 hərəkətli mərhələ şəkli artıq yüngül `.webp`-dir (`assets/home-workflow-0*-animated-*.webp`); köhnə `.gif` faylları saxlanılıb, qoşulmur.
+- Footerin tennis şəkli (`data-src`) yalnız ana səhifədə (`body.home-v2`) yüklənir (`script.js` → `loadFooter`).
+- Bloqda “rəqabət” kartının portreti `assets/blog-reqabet-portret.webp` — mənbə Vikipediya Commons, lisenziya CC BY 4.0, müəllif “Azərbaycan Respublikası Prezidentinin Mətbuat Xidməti” (president.az). Lisenziya müəllifin göstərilməsini tələb edir; saytda hələ göstərilməyib — istifadəçi ilə həll edilməlidir.
+- `haqqimizda.html`-in əsas başlığı H1-dir (görünüşü H2 ilə eyni, `.section-head-title`).
+
 ## Ana səhifənin yeni ilk ekranı (canlıda, 23.11.2026)
 - Yeni hero canlıdadır: `index.html` + `hero-v2.css` + `hero-v2.js`; ortaq menyu `header.html` (5 bənd + yaşıl “Pulsuz konsultasiya”). Menyu bəndləri istifadəçinin seçimidir — Bloq yerində qalır (Haqqımızda ilə əvəz edilməsin).
 - Telefonda (≤800px) telefon maketi və yazışma YOXDUR (istifadəçinin seçimi): yuxarıda `assets/hero-qatar-mobile.webp` (adam + noutbuk kəsiyi), altında yazılar. Kompüterdə maket qalır.

@@ -4186,3 +4186,6 @@ body.footer-contact-open{overflow:hidden}
 .service-page-link:hover,.service-card-link:hover{text-decoration:underline}
 .service-story-copy .service-page-link{margin-top:4px}
 .service-card .service-card-link{margin-top:14px}
+
+/* Səhifənin əsas başlığı (H1) bölmə başlığı kimi görünür — "Haqqımızda" */
+.section-head h1.section-head-title{margin:5px 0;font-size:35px;line-height:1.15}
