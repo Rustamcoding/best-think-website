@@ -31,3 +31,10 @@
   #blog-article-grid.is-list .blog-card{position:relative}
   #blog-article-grid.is-list .blog-read-more{position:absolute;inset:0;z-index:1;font-size:0;color:transparent}
 }
+
+/* Şəkil müəllifi qeydi (CC BY 4.0 tələbi) */
+.blog-photo-credit{margin:0;padding:7px 16px 0;color:#64748b;font-size:11px;line-height:1.45}
+.blog-photo-credit a{color:#64748b;text-decoration:underline;text-underline-offset:2px}
+.blog-photo-credit a:hover{color:var(--blue)}
+/* Siyahı görünüşündə şəkil göstərilmir, qeyd də gizlədilir */
+#blog-article-grid.is-list .blog-photo-credit{display:none}
