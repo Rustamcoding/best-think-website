@@ -76,7 +76,7 @@ Mənbə: ChatGPT-dən təhvil sənədi (7 noyabr 2026). Kodla uyğun gəlməyən
 
 ## Açıq məsələlər (həll edilməyib)
 1. ~~Kirayə və oyuncaq məqalələrində `noindex`~~ — 06.12.2026 istifadəçinin təsdiqi ilə götürüldü, məqalələr sitemap-ə əlavə edildi.
-2. `Bloglar/kalkulyator.html` köhnədir, saxlanma səbəbi bilinmir.
+2. ~~`Bloglar/kalkulyator.html`~~ — yoxlanıldı (22.12.2026): köhnə keçidlə gələnləri `kalkulyator.html`-ə yönləndirir, noindex; saxla.
 3. Dörd əməkdaşlıq GIF-inin sinxronluğu təsdiqlənməyib.
 4. Domenin öz qeydiyyat müddəti (Smarthost “Domenlər” bölməsi) yoxlanmayıb.
 5. Loqo seçimi təsdiqlənməyib.
