@@ -192,7 +192,7 @@ async function loadFooter() {
     }
 
     try {
-        const response = await fetch('/footer.html?v=20261221-ui2');
+        const response = await fetch('/footer.html?v=20261222-ui3');
 
         if (!response.ok) {
             throw new Error(`footer.html yüklənmədi: ${response.status}`);
@@ -372,7 +372,7 @@ function initializeFooterContactForm() {
             };
             field.setCustomValidity(messages[field.name] || 'Bu sahəni doldurun.');
         } else if (field.name === 'reporterEmail' && field.validity.typeMismatch) {
-            field.setCustomValidity('Düzgün e-poçt ünvanı daxil edin.');
+            field.setCustomValidity('E-poçtu düzgün yazın, məsələn: ad@gmail.com');
         }
     }, true);
 
@@ -396,6 +396,7 @@ function initializeFooterContactForm() {
         } else {
             status.textContent = '';
         }
+        status.classList.toggle('is-error', Boolean(error));
     });
 
     let activeRequestId = '';
@@ -430,6 +431,7 @@ function initializeFooterContactForm() {
         const fileError = file ? validateAttachment(file) : '';
         if (fileError) {
             status.textContent = fileError;
+            status.classList.add('is-error');
             return;
         }
 
@@ -1413,8 +1415,8 @@ function initializeFooterQuoteForm() {
             quickEmail: 'E-poçt ünvanınızı daxil edin.'
         };
         if (field.validity.valueMissing) field.setCustomValidity(messages[field.name] || 'Bu sahəni doldurun.');
-        else if (['reporterEmail', 'quickEmail'].includes(field.name) && field.validity.typeMismatch) field.setCustomValidity('Düzgün e-poçt ünvanı daxil edin.');
-        else if (['reporterPhone', 'quickPhone'].includes(field.name) && field.validity.patternMismatch) field.setCustomValidity('Mobil nömrəni düzgün formatda daxil edin.');
+        else if (['reporterEmail', 'quickEmail'].includes(field.name) && field.validity.typeMismatch) field.setCustomValidity('E-poçtu düzgün yazın, məsələn: ad@gmail.com');
+        else if (['reporterPhone', 'quickPhone'].includes(field.name) && field.validity.patternMismatch) field.setCustomValidity('Nömrəni 050 123 45 67 formatında daxil edin.');
     }, true);
     form.addEventListener('input', (event) => event.target.setCustomValidity?.(''), true);
     form.addEventListener('change', (event) => event.target.setCustomValidity?.(''), true);

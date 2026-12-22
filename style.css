@@ -4207,3 +4207,29 @@ body.footer-contact-open{overflow:hidden}
   .service-card summary{padding:8px 0}
   .industry summary{padding:8px 0;margin:-8px 0}
 }
+
+/* =========================================
+   3-cü mərhələ (22.12.2026): planşet görünüşü və kiçik yazılar
+   ========================================= */
+/* Planşetdə bloq kartları iki sütunda (əvvəl bir sütun idi) */
+@media(min-width:601px) and (max-width:768px){
+  #blog-article-grid:not(.is-list){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-latest-blog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .home-latest-blog-grid .blog-card h3{font-size:17px}
+  .home-latest-blog-grid .blog-meta{flex-wrap:wrap;gap:2px 8px}
+}
+/* Planşetdə şəkil qutusu mətnin hündürlüyünə qədər uzanmır */
+@media(min-width:601px) and (max-width:1050px){
+  .service-story-row,.software-story-row{align-items:start}
+}
+.cta-home .cta-home-button{white-space:nowrap}
+@media(min-width:851px){.cta-home .cta-inner{grid-template-columns:auto minmax(0,1fr) max-content}}
+
+.service-offer-discount-date{font-size:12px}
+.software-task-board span,.software-intro-benefit-label,.useful-info-item-copy small,.dvx-registry-table th{font-size:12px}
+.nav .new-badge,.calculator-menu .new-badge{font-size:10px}
+@media(min-width:601px) and (max-width:900px){.software-intro-benefit-label{font-size:11px}}
+@media(max-width:600px){
+  .site-calculator-promo-content p{font-size:12px}
+  .software-intro-benefit-label{font-size:11px;white-space:normal}
+}
