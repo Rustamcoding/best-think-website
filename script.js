@@ -21,8 +21,8 @@ async function loadHeader() {
         const isBlogArticle = window.location.pathname.includes('/Bloglar/');
 
 const headerPath = isBlogArticle
-    ? '../header.html?v=20261211-services'
-    : './header.html?v=20261211-services';
+    ? '../header.html?v=20261224-logo'
+    : './header.html?v=20261224-logo';
 
 const response = await fetch(headerPath);
 
@@ -192,7 +192,7 @@ async function loadFooter() {
     }
 
     try {
-        const response = await fetch('/footer.html?v=20261222-ui3');
+        const response = await fetch('/footer.html?v=20261224-logo');
 
         if (!response.ok) {
             throw new Error(`footer.html yüklənmədi: ${response.status}`);

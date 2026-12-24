@@ -70,6 +70,12 @@ Mənbə: ChatGPT-dən təhvil sənədi (7 noyabr 2026). Kodla uyğun gəlməyən
 - Bloqda “rəqabət” kartının portreti `assets/blog-reqabet-portret.webp` — mənbə Vikipediya Commons, lisenziya CC BY 4.0, müəllif “Azərbaycan Respublikası Prezidentinin Mətbuat Xidməti” (president.az). Lisenziya müəllifin göstərilməsini tələb edir; qeyd kartda şəklin altındadır (`.blog-photo-credit`, `blog-view.css`) — silmə.
 - `haqqimizda.html`-in əsas başlığı H1-dir (görünüşü H2 ilə eyni, `.section-head-title`).
 
+## Yeni loqo (24.12.2026)
+- Fayllar `assets/brand/`-dadır. Kompüter, planşet və footer: üfüqi (`bestthink-ufuqi-*`); telefonda (≤600px) menyuda şaquli (`bestthink-saquli-*`) — istifadəçinin seçimi. Ağ fonda `rengli`, tünd fonda `tund-fon`. Loqonu dartma, rəngini dəyişmə, kölgə vermə.
+- Link önizləməsi: `bestthink-paylasim.png` (1200×630). Yeni bloq məqaləsində NewsArticle `publisher.logo`: `https://besthink.az/assets/brand/bestthink-logo.png`; ehtiyat footer loqosu `bestthink-ufuqi-tund-fon.svg`.
+- Saytın öz rəngləri və şrifti (Inter) dəyişmir; yalnız footerdəki böyük BEST THINK loqo rənglərindədir (`#343b42`, `#02bb63`).
+- Köhnə `assets/logo*.png/webp` saxlanılıb, qoşulmur. `edv-depozit` məqaləsinin şəklində köhnə loqo şəklin içindədir.
+
 ## Ana səhifənin yeni ilk ekranı (canlıda, 23.11.2026)
 - Yeni hero canlıdadır: `index.html` + `hero-v2.css` + `hero-v2.js`; ortaq menyu `header.html` (5 bənd + yaşıl “Pulsuz konsultasiya”). Menyu bəndləri istifadəçinin seçimidir — Bloq yerində qalır (Haqqımızda ilə əvəz edilməsin).
 - Telefonda (≤800px) telefon maketi və yazışma YOXDUR (istifadəçinin seçimi): yuxarıda `assets/hero-qatar-mobile.webp` (adam + noutbuk kəsiyi), altında yazılar. Kompüterdə maket qalır.
@@ -80,5 +86,5 @@ Mənbə: ChatGPT-dən təhvil sənədi (7 noyabr 2026). Kodla uyğun gəlməyən
 2. ~~`Bloglar/kalkulyator.html`~~ — yoxlanıldı (22.12.2026): köhnə keçidlə gələnləri `kalkulyator.html`-ə yönləndirir, noindex; saxla.
 3. Dörd əməkdaşlıq GIF-inin sinxronluğu təsdiqlənməyib.
 4. ~~Domenin qeydiyyat müddəti~~ — noyabr 2027-də bitir (istifadəçinin məlumatı, 22.12.2026).
-5. Loqo seçimi təsdiqlənməyib.
+5. ~~Loqo seçimi~~ — yeni loqo 24.12.2026 istifadəçi tərəfindən verildi (bax: “Yeni loqo”).
 6. Xarici saytlardan götürülən ideyalar (paketlər, rəylər, rezervasiya və s.) yalnız təklifdir, təsdiq yoxdur.
