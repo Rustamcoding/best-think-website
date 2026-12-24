@@ -71,7 +71,7 @@ Mənbə: ChatGPT-dən təhvil sənədi (7 noyabr 2026). Kodla uyğun gəlməyən
 - `haqqimizda.html`-in əsas başlığı H1-dir (görünüşü H2 ilə eyni, `.section-head-title`).
 
 ## Yeni loqo (24.12.2026)
-- Fayllar `assets/brand/`-dadır. Kompüter, planşet və footer: üfüqi (`bestthink-ufuqi-*`); telefonda (≤600px) menyuda şaquli (`bestthink-saquli-*`) — istifadəçinin seçimi. Ağ fonda `rengli`, tünd fonda `tund-fon`. Loqonu dartma, rəngini dəyişmə, kölgə vermə.
+- Fayllar `assets/brand/`-dadır. Kompüter, planşet və footer: üfüqi (`bestthink-ufuqi-*`); telefonda (≤600px) menyuda şaquli (`bestthink-saquli-*`) — istifadəçinin seçimi. Ağ fonda `rengli`, tünd fonda `tund-fon`. Loqonu dartma, rəngini dəyişmə, kölgə vermə. Üfüqi versiyada nişan orijinal arxivdəkindən 15% kiçikdir (istifadəçinin seçimi, 24.12.2026) — orijinalla əvəz etmə.
 - Link önizləməsi: `bestthink-paylasim.png` (1200×630). Yeni bloq məqaləsində NewsArticle `publisher.logo`: `https://besthink.az/assets/brand/bestthink-logo.png`; ehtiyat footer loqosu `bestthink-ufuqi-tund-fon.svg`.
 - Saytın öz rəngləri və şrifti (Inter) dəyişmir; yalnız footerdəki böyük BEST THINK loqo rənglərindədir (`#343b42`, `#02bb63`).
 - Köhnə `assets/logo*.png/webp` saxlanılıb, qoşulmur. `edv-depozit` məqaləsinin şəklində köhnə loqo şəklin içindədir.
