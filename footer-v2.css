@@ -17,7 +17,7 @@
 
 /* Keçidlər */
 .footer-v2 .fv-mid{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr 1.15fr;gap:32px;padding:38px 0 0}
-.footer-v2 .fv-brand img{display:block;width:auto;height:84px;margin:-6px 0 14px;padding:0;background:none}
+.footer-v2 .fv-brand img{display:block;width:auto;height:64px;margin:-4px 0 14px -5px;padding:0;background:none}
 .footer-v2 .fv-brand p{max-width:260px;margin:0;color:#33445f;font-size:15px;line-height:1.6}
 .footer-v2 .fv-col h4{margin:0 0 14px;color:#0c1d36;font-size:14px;font-weight:800}
 .footer-v2 .fv-col a,
@@ -40,8 +40,8 @@
 
 /* Böyük ad */
 .footer-v2 .fv-word{margin-top:clamp(60px,8vw,120px);color:#0c1d36;font-size:calc(min(1296px,100vw - 64px) / 5.75);font-weight:900;letter-spacing:-.045em;line-height:.8;text-transform:uppercase;white-space:nowrap}
-.footer-v2 .fv-word .fv-best{background:linear-gradient(90deg,#45a8ec 0%,#3a7fb4 30%,#354044 58%,#3a7fb4 82%,#45a8ec 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.footer-v2 .fv-word .fv-think{color:#0bb862}
+.footer-v2 .fv-word .fv-best{color:#343b42}
+.footer-v2 .fv-word .fv-think{color:#02bb63}
 .footer-v2 .fv-bottom{display:flex;justify-content:space-between;gap:20px;padding:22px 0 24px;color:#33445f;font-size:13px}
 
 /* Telefon və planşet */
@@ -55,7 +55,7 @@
   .footer-v2 .fv-contact{grid-column:1/-1}
   .footer-v2 .fv-services{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
   .footer-v2 .fv-services h4{grid-column:1/-1}
-  .footer-v2 .fv-brand img{height:70px}
+  .footer-v2 .fv-brand img{height:60px}
   .footer-v2 .fv-word{font-size:calc((100vw - 36px) / 5.75)}
   .footer-v2 .fv-bottom{flex-direction:column;gap:6px}
 }

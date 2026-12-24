@@ -4233,3 +4233,19 @@ body.footer-contact-open{overflow:hidden}
   .site-calculator-promo-content p{font-size:12px}
   .software-intro-benefit-label{font-size:11px;white-space:normal}
 }
+
+/* =========================================
+   Yeni loqo (24.12.2026): kompüter və planşetdə üfüqi, telefonda şaquli (header.html, <picture>)
+   ========================================= */
+#site-header .brand picture{display:contents}
+#site-header .brand img{width:auto;height:60px;max-width:none}
+#site-header.is-compact .brand img{width:auto;height:54px}
+.footer-logo{height:auto}
+@media(max-width:600px){
+  #site-header .brand img{height:78px}
+  #site-header.is-compact .brand img{width:auto;height:56px}
+}
+@media(max-width:374px){
+  #site-header .brand img{height:66px}
+  #site-header.is-compact .brand img{width:auto;height:52px}
+}

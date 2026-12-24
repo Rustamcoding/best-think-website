@@ -57,7 +57,7 @@ Mənbə: ChatGPT-dən təhvil sənədi (7 noyabr 2026). Kodla uyğun gəlməyən
 - **Müraciət statistikası:** müraciət uğurla göndəriləndə `script.js`-dəki `trackLead()` GTM-ə `generate_lead` hadisəsi göndərir (`form_name`: contact/quote, `lead_purpose`). GTM-də bu hadisə üçün GA4 teqi, GA-da isə “key event” istifadəçi tərəfindən qurulmalıdır.
 - **Formaların spam qoruması:** formalarda gizli `company_site` tələ sahəsi (footer.html, kalkulyator.html), `script.js` sonunda `formToken` (`bt-form-2026`) və `formElapsed` əlavə edilir. Google Apps Script-də `checkSpam()` yoxlayır: tələ doludursa və ya 3 saniyədən tez göndərilibsə səssiz atılır; nişan yoxdursa “səhifəni yeniləyin”; e-poçt başına 10 dəqiqədə 5, saatda ümumi 60 limit. Nişanı dəyişsən, hər iki tərəfdə dəyiş.
 - **Google Apps Script (formaların serveri):** istifadəçinin 3-cü Google hesabında (script.google.com/u/2) “Untitled project”, fayl `Code.gs`. Deployment ID `AKfycbyHMNj-...`. Dəyişiklikdən sonra: Deploy → Manage deployments → qələm → New version → Deploy (heç vaxt “New deployment” yox — URL dəyişər). Kodu istifadəçi özü yapışdırır; Claude-un oraya girişi yoxdur.
-- **E-poçt:** `info@besthink.az` → ImprovMX (pulsuz) vasitəsilə istifadəçinin Gmail-inə yönləndirilir. DNS Smarthost.az-dadır (MX: mx1/mx2.improvmx.com, TXT SPF). DNS xidmətinin bitmə tarixi 16-01-2027. A sətirlərinə (GitHub Pages) toxunma.
+- **E-poçt:** `info@besthink.az` → ImprovMX (pulsuz) vasitəsilə istifadəçinin Gmail-inə yönləndirilir. DNS Smarthost.az-dadır (MX: mx1/mx2.improvmx.com, TXT SPF). DNS xidməti yenilənib, bitmə vaxtı iyul 2027 (istifadəçinin məlumatı, 22.12.2026; əvvəlki tarix 16-01-2027 idi). A sətirlərinə (GitHub Pages) toxunma.
 - **Google üçün şirkət məlumatı:** `index.html`-də `application/ld+json` (AccountingService): ad, telefon, e-poçt, ünvan, iş saatları (B.e.–Cümə 09:00–18:00), Instagram. Poçt indeksi məlum deyil — əlavə edilməyib.
 - **Google işarələri (06.12.2026):** `xidmetlerimiz.html`-də FAQPage (sual-cavablardan), hər bloq məqaləsində NewsArticle `application/ld+json`. Yeni məqalə və ya yeni sual-cavab əlavə edəndə bu bloku da əlavə et/yenilə.
 - **Ayrı xidmət səhifələri (canlıda, 12.12.2026):** `vergi-ucotu.html`, `muhasibat-ucotu.html`, `kadr-karguzarligi.html`, `huquq-xidmetleri.html`, `meslehet-xidmetleri.html`, `diger-xidmetler.html`. Mətn və FAQ `xidmetlerimiz.html`-dən götürülüb (orada dəyişsə, burada da dəyiş). Hər birində öz başlığı, təsviri, Service + BreadcrumbList + FAQPage işarələri var. Menyuda “Xidmətlərimiz” altında açılan siyahı (`header.html`, stil `style.css` sonunda), ana səhifə kartlarında və footerdə keçidlər bu səhifələrə aparır. `xidmetlerimiz.html` ümumi səhifə kimi qalır.
@@ -66,8 +66,15 @@ Mənbə: ChatGPT-dən təhvil sənədi (7 noyabr 2026). Kodla uyğun gəlməyən
 ## Sürət və yoxlama qeydləri (21.12.2026)
 - Ana səhifədəki 4 hərəkətli mərhələ şəkli artıq yüngül `.webp`-dir (`assets/home-workflow-0*-animated-*.webp`); köhnə `.gif` faylları saxlanılıb, qoşulmur.
 - Footerin tennis şəkli (`data-src`) yalnız ana səhifədə (`body.home-v2`) yüklənir (`script.js` → `loadFooter`).
-- Bloqda “rəqabət” kartının portreti `assets/blog-reqabet-portret.webp` — mənbə Vikipediya Commons, lisenziya CC BY 4.0, müəllif “Azərbaycan Respublikası Prezidentinin Mətbuat Xidməti” (president.az). Lisenziya müəllifin göstərilməsini tələb edir; saytda hələ göstərilməyib — istifadəçi ilə həll edilməlidir.
+- Güzəşt bannerinin tarixi (`index.html`, `service-offer-discount`, iki yer): 31.12.2026 → istifadəçinin qərarı ilə 31.03.2027; növbəti yeniləmə vaxtı istifadəçidən soruşulmalıdır.
+- Bloqda “rəqabət” kartının portreti `assets/blog-reqabet-portret.webp` — mənbə Vikipediya Commons, lisenziya CC BY 4.0, müəllif “Azərbaycan Respublikası Prezidentinin Mətbuat Xidməti” (president.az). Lisenziya müəllifin göstərilməsini tələb edir; qeyd kartda şəklin altındadır (`.blog-photo-credit`, `blog-view.css`) — silmə.
 - `haqqimizda.html`-in əsas başlığı H1-dir (görünüşü H2 ilə eyni, `.section-head-title`).
+
+## Yeni loqo (24.12.2026)
+- Fayllar `assets/brand/`-dadır. Kompüter, planşet və footer: üfüqi (`bestthink-ufuqi-*`); telefonda (≤600px) menyuda şaquli (`bestthink-saquli-*`) — istifadəçinin seçimi. Ağ fonda `rengli`, tünd fonda `tund-fon`. Loqonu dartma, rəngini dəyişmə, kölgə vermə.
+- Link önizləməsi: `bestthink-paylasim.png` (1200×630). Yeni bloq məqaləsində NewsArticle `publisher.logo`: `https://besthink.az/assets/brand/bestthink-logo.png`; ehtiyat footer loqosu `bestthink-ufuqi-tund-fon.svg`.
+- Saytın öz rəngləri və şrifti (Inter) dəyişmir; yalnız footerdəki böyük BEST THINK loqo rənglərindədir (`#343b42`, `#02bb63`).
+- Köhnə `assets/logo*.png/webp` saxlanılıb, qoşulmur. `edv-depozit` məqaləsinin şəklində köhnə loqo şəklin içindədir.
 
 ## Ana səhifənin yeni ilk ekranı (canlıda, 23.11.2026)
 - Yeni hero canlıdadır: `index.html` + `hero-v2.css` + `hero-v2.js`; ortaq menyu `header.html` (5 bənd + yaşıl “Pulsuz konsultasiya”). Menyu bəndləri istifadəçinin seçimidir — Bloq yerində qalır (Haqqımızda ilə əvəz edilməsin).
@@ -78,6 +85,6 @@ Mənbə: ChatGPT-dən təhvil sənədi (7 noyabr 2026). Kodla uyğun gəlməyən
 1. ~~Kirayə və oyuncaq məqalələrində `noindex`~~ — 06.12.2026 istifadəçinin təsdiqi ilə götürüldü, məqalələr sitemap-ə əlavə edildi.
 2. ~~`Bloglar/kalkulyator.html`~~ — yoxlanıldı (22.12.2026): köhnə keçidlə gələnləri `kalkulyator.html`-ə yönləndirir, noindex; saxla.
 3. Dörd əməkdaşlıq GIF-inin sinxronluğu təsdiqlənməyib.
-4. Domenin öz qeydiyyat müddəti (Smarthost “Domenlər” bölməsi) yoxlanmayıb.
-5. Loqo seçimi təsdiqlənməyib.
+4. ~~Domenin qeydiyyat müddəti~~ — noyabr 2027-də bitir (istifadəçinin məlumatı, 22.12.2026).
+5. ~~Loqo seçimi~~ — yeni loqo 24.12.2026 istifadəçi tərəfindən verildi (bax: “Yeni loqo”).
 6. Xarici saytlardan götürülən ideyalar (paketlər, rəylər, rezervasiya və s.) yalnız təklifdir, təsdiq yoxdur.
