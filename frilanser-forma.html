@@ -23,9 +23,9 @@ a{color:var(--blue)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .top{background:var(--navy);color:#fff;padding:20px 0 84px}
-.top img{height:44px;display:block}
-.top h1{font-size:clamp(27px,4.6vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:28px 0 10px;max-width:17em;text-wrap:balance}
-.top p{color:#d3deee;max-width:58ch}
+.top img{--h:clamp(52px,6vw,64px);height:var(--h);width:auto;display:block;margin-left:calc(var(--h)*-.075)}
+.top h1{font-size:clamp(27px,4.6vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:26px 0 12px;text-wrap:balance}
+.top p{color:#d3deee;font-size:17px;text-wrap:pretty}
 
 .me{background:#fff;border-radius:18px;margin-top:-56px;padding:20px 22px;display:grid;grid-template-columns:1fr .75fr 1.6fr;gap:16px;box-shadow:0 10px 30px #0c1d361f}
 .me span,.me label{display:block;font-size:14px;line-height:20px;color:var(--mute);margin-bottom:4px}
@@ -85,6 +85,14 @@ input[type=radio]:checked{border:7px solid var(--blue)}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;min-height:40px}
 .chip:hover{border-color:var(--blue)}
 .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips:empty{display:none}
+.chip.own{display:inline-flex;align-items:center;gap:8px;text-align:left;overflow-wrap:anywhere}
+.chip.own svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+/* yazı xanası və düymə eyni hündürlükdədir, bir xətt üzərində */
+.add{display:flex;gap:8px;margin-top:8px}
+.add input{flex:1;height:48px;padding-block:0}
+.add button{flex:none;height:48px;border:1.5px solid var(--blue);border-radius:12px;background:#fff;color:var(--blue);font-weight:700;padding:0 16px;white-space:nowrap}
+.add button:hover{background:var(--tint)}
 .radios{display:grid;gap:8px}
 .ck{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
 .ck input{width:22px;height:22px;flex:none;margin:1px 0 0}
@@ -95,12 +103,13 @@ aside section{padding:20px}
 aside h2{font-size:18px}
 .ready{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
 .ready li{padding:7px 0 7px 30px;position:relative;color:var(--mute)}
-.ready li::before{content:"";position:absolute;left:0;top:10px;width:18px;height:18px;border-radius:50%;border:2px solid #a9b7ca}
+.ready li::before{content:"";position:absolute;left:0;top:7.5px;width:18px;height:18px;border-radius:50%;border:2px solid #a9b7ca}
 .ready li.ok{color:var(--ink)}
 .ready li.ok::before{background:var(--green);border-color:var(--green)}
-.ready li.ok::after{content:"";position:absolute;left:6px;top:13px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.crit{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
-.crit li{padding:10px 0;border-top:1px solid var(--line)}
+.ready li.ok::after{content:"";position:absolute;left:7.5px;top:12px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.look{background:var(--tint);border-color:#bcd2f7}
+.crit{margin:14px 0 0;padding:0;list-style:none;font-size:15px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.crit li{padding:12px 14px;background:#fff;border-radius:12px}
 .crit b{display:block}
 .crit span{color:var(--mute)}
 
@@ -126,7 +135,8 @@ aside h2{font-size:18px}
 .btn.lt:hover{background:#dfe9f8}
 .btn.gh{background:transparent;color:#fff;border:1.5px solid #ffffff80}
 .btn.gh:hover{background:#ffffff1c}
-.btn[disabled]{opacity:.55;cursor:default}
+.btn[disabled]{background:#dbe2ec;color:#5c6a80;cursor:not-allowed}
+.tq{color:var(--mute);font-size:14px;margin-top:6px}
 .paste{margin-top:16px;background:#fff;color:var(--ink);border-radius:14px;padding:16px}
 .paste .row{margin-top:12px}
 .paste .btn.gh{color:var(--blue);border-color:#b9c6d8}
@@ -140,8 +150,18 @@ aside h2{font-size:18px}
 .bar .w{display:flex;align-items:center;gap:18px}
 .prog{flex:1}
 .prog div{height:8px;border-radius:9px;background:#dfe6f0;overflow:hidden}
+.sv i{font-style:normal}.sv u{display:none;text-decoration:none}
 .prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
 .prog span{font-size:14px;color:var(--mute);display:block;margin-bottom:5px}
+.sv{display:grid;grid-template-columns:24px auto;column-gap:10px;align-items:center;min-width:262px;color:var(--mute)}
+.sv svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sv circle{fill:var(--green);stroke:none}
+.sv b{display:block;font-size:15px;line-height:20px;color:var(--green)}
+.sv small{display:block;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}
+.sv.wait b{color:var(--mute)}.sv.wait circle{fill:none;stroke:#a9b7ca;stroke-width:2.6;stroke-dasharray:44 25;transform-origin:center;animation:don 1s linear infinite}.sv.wait path,.sv.off path,.sv .x{display:none}.sv.off .x{display:inline}
+.sv.off b{color:var(--amber)}.sv.off circle{fill:#d99a00}
+@keyframes don{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.sv.wait circle{animation:none}}
 .msg{max-width:640px;margin:40px auto;text-align:center;padding:36px 28px}
 .msg h2{font-size:26px;margin-bottom:10px}
 .msg p{color:var(--mute);margin-bottom:18px}
@@ -151,9 +171,11 @@ aside h2{font-size:18px}
 @media(max-width:660px){.me{grid-template-columns:1.3fr 1fr;gap:12px 10px;padding:16px}.me div:last-child:not(.mail){grid-column:1/-1}}
 @media(max-width:360px){.me{grid-template-columns:1.1fr 1fr}.me b{font-size:14.5px;padding-inline:9px 4px}.me .mail input{font-size:16px;font-weight:600}}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}aside{display:none}}
-@media(min-width:901px){.m2{display:none}}
-.m2{padding-block:10px!important}.m2 h2{display:none}.m2 .crit{margin:0}.m2 .crit li:first-child{border:0;padding-top:0}
-@media(max-width:640px){.dirs{grid-template-columns:minmax(0,1fr)}section{padding:20px 16px}.w{padding:0 14px}.bar .w{gap:12px}.prog span{font-size:13px}}
+@media(max-width:640px){.dirs,.crit{grid-template-columns:minmax(0,1fr)}section{padding:20px 16px}.w{padding:0 14px}.bar .w{gap:12px}.prog span{font-size:13px}
+body{padding-bottom:136px}.bar{padding-top:8px}.bar .w{flex-wrap:wrap;row-gap:6px}
+.sv{order:-1;width:100%;min-width:0;grid-template-columns:18px 1fr;column-gap:7px}.sv svg{width:18px;height:18px}
+.sv div{display:flex;gap:6px;align-items:baseline;white-space:nowrap}.sv b{font-size:14px}}
+@media(max-width:380px){.sv i{display:none}.sv u{display:inline}}
 </style>
 </head>
 <body>
@@ -201,7 +223,14 @@ aside h2{font-size:18px}
       <div class="res" id="res" role="status" hidden></div>
     </section>
 
-    <section class="m2"><details><summary>Nəyə baxılır? Doldurmazdan əvvəl oxuyun</summary><div id="crit2"></div></details></section>
+    <section class="look"><h2>Nəyə baxılır?</h2>
+      <p class="sub" style="margin-bottom:0">Doldurmazdan əvvəl oxuyun.</p>
+      <ul class="crit">
+<li><b>İstiqamətə uyğunluq</b><span>Ən vacibi. Yazdığınız iş seçdiyiniz istiqamətə aydın uyğun gəlməlidir.</span></li>
+<li><b>Planın tam olması</b><span>Üç məlumat tələb olunur: xidmətlər, rəqəmsal texnologiyalar, hədəf bazar və müştərilər.</span></li>
+<li><b>Rəqəmsal yönüm</b><span>İşinizin nəyi avtomatlaşdırdığını və ya yaxşılaşdırdığını göstərin.</span></li>
+<li><b>İxrac imkanı</b><span>Xarici müştəriniz və ya hədəf ölkəniz varsa, yazın.</span></li>
+</ul><p class="sub" style="margin:12px 0 0">Son iki bənd rəsmi olaraq biznes-planlar üçün yazılıb, amma planı gücləndirir. Qərarı dövlət qurumu verir.</p></section>
 
     <p class="leg"><span class="req" aria-hidden="true">!</span> işarəsi olan suallar vacibdir.</p>
 
@@ -229,7 +258,7 @@ aside h2{font-size:18px}
 
     <section>
       <h2>3. Texnologiyalar</h2>
-      <p class="sub">Siyahıdan seçin, olmayanı xanaya özünüz yazın. Yalnız həqiqətən istifadə etdiklərinizi göstərin.</p>
+      <p class="sub">Siyahıdan seçin. Siyahıda olmayanı yazıb “Əlavə et” basın. Yalnız həqiqətən istifadə etdiklərinizi göstərin.</p>
       <div id="tech"></div>
     </section>
 
@@ -263,7 +292,7 @@ aside h2{font-size:18px}
       </div>
       <div class="f radios">
         <label class="ck"><input type="checkbox" id="emekdasliq"><span>Digər texnopark rezidentləri ilə əməkdaşlığa açığam. Bunu planda qeyd edə bilərsiniz.</span></label>
-        <div id="f-tesdiq"><label class="ck"><input type="checkbox" id="tesdiq"><span>Yazdığım məlumatlar həqiqətə uyğundur və fəaliyyət planımda istifadə oluna bilər. <span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span></span></label></div>
+        <div id="f-tesdiq"><label class="ck"><input type="checkbox" id="tesdiq"><span>Yazdığım məlumatlar həqiqətə uyğundur və fəaliyyət planımda istifadə oluna bilər. <span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span></span></label><p class="tq" id="tq">Bu qutunu işarələyəndən sonra “Göndər” düyməsi aktiv olacaq.</p></div>
       </div>
     </section>
 
@@ -271,7 +300,6 @@ aside h2{font-size:18px}
 
   <aside>
     <section><h2>Planınızın hazırlığı</h2><ul class="ready" id="ready"></ul></section>
-    <section class="c2" id="crit1"></section>
   </aside>
   </div>
 </main>
@@ -280,7 +308,8 @@ aside h2{font-size:18px}
 
 <div class="bar" id="bar" hidden><div class="w">
   <div class="prog"><span id="st" role="status"></span><div><i id="pi"></i></div></div>
-  <button type="button" class="btn" id="send">Göndər</button>
+  <div class="sv" id="sv" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.4 3.4L17 9"/><path class="x" d="M12 6.5v6.5M12 17v.1"/></svg><div><b id="svt" role="status"></b><small id="svs"></small></div></div>
+  <button type="button" class="btn" id="send" disabled>Göndər</button>
 </div></div>
 
 <script>
@@ -327,26 +356,41 @@ const NEED = [
   ['muqavile','Müqavilənin növü',d => !!d.muqavile,'Müqavilənin növünü seçin.'],
   ['tesdiq','Təsdiq',d => d.tesdiq,'Göndərmək üçün bunu təsdiqləyin.']
 ];
-const CRIT = `<h2>Nəyə baxılır?</h2><ul class="crit">
-<li><b>İstiqamətə uyğunluq</b><span>Ən vacibi. Yazdığınız iş seçdiyiniz istiqamətə aydın uyğun gəlməlidir.</span></li>
-<li><b>Planın tam olması</b><span>Üç məlumat tələb olunur: xidmətlər, rəqəmsal texnologiyalar, hədəf bazar və müştərilər.</span></li>
-<li><b>Rəqəmsal yönüm</b><span>İşinizin nəyi avtomatlaşdırdığını və ya yaxşılaşdırdığını göstərin.</span></li>
-<li><b>İxrac imkanı</b><span>Xarici müştəriniz və ya hədəf ölkəniz varsa, yazın.</span></li>
-</ul><p class="sub" style="margin:12px 0 0">Son iki bənd rəsmi olaraq biznes-planlar üçün yazılıb, amma planı gücləndirir. Qərarı dövlət qurumu verir.</p>`;
-$('crit1').innerHTML = $('crit2').innerHTML = CRIT;
 
 /* --- xanaların qurulması --- */
 $('dirs').innerHTML = DIRS.map(([n,t,s]) => `<label class="dir"><input type="checkbox" id="d${n}" value="${n}"><b>${n}. ${t}</b><small>${s}</small></label>`).join('');
-for (const g in TAGS) $(g).innerHTML = TAGS[g].map(([id,t,r,tags]) => `<div class="f" id="f-${id}"><label for="${id}">${t} ${r?`<span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span>`:'<span class="opt">istəyə görə</span>'}</label>${tags.length?`<div class="chips" role="group" aria-label="${t}">${tags.map(x=>`<button type="button" class="chip" data-f="${id}" aria-pressed="false">${x}</button>`).join('')}</div>`:''}<input type="text" id="${id}" placeholder="Vergüllə ayıraraq yazın"></div>`).join('');
+for (const g in TAGS) $(g).innerHTML = TAGS[g].map(([id,t,r,tags]) => `<div class="f" id="f-${id}"><label for="${id}-n">${t} ${r?`<span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span>`:'<span class="opt">istəyə görə</span>'}</label><div class="chips" role="group" aria-label="${t}">${tags.map(x=>`<button type="button" class="chip" data-f="${id}" data-v="${x}" aria-pressed="false">${x}</button>`).join('')}</div><input type="hidden" id="${id}"><div class="add"><input type="text" id="${id}-n" data-n="${id}" autocomplete="off" enterkeyhint="done" placeholder="${tags.length?'Siyahıda yoxdursa, yazın':'Texnologiyanı yazın'}"><button type="button" data-a="${id}">Əlavə et</button></div></div>`).join('');
 $('mygov').innerHTML = [['beli','Bəli'],['xeyr','Xeyr'],['bilmirem','Bilmirəm']].map(([v,t]) => `<button type="button" class="chip" data-g="${v}" aria-pressed="false">${t}</button>`).join('');
 
 const split = s => s.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
-const low = s => s.toLocaleLowerCase('az');
-let mygov = '';
+const low = s => s.toLowerCase().replace(/i\u0307|ı/g, 'i');
+/* Siyahı xanaları: seçilənlər gizli xanada saxlanılır, istifadəçi vergül yazmır */
+const LIST = Object.values(TAGS).flat().map(x => x[0]);
+const merge = (a, b) => split(b).reduce((v, x) => v.some(y => low(y) === low(x)) ? v : [...v, x], split(a));
+function addOwn(id) {
+  const n = $(id + '-n'); if (!split(n.value).length) { n.value = ''; return false; }
+  const known = [...document.querySelectorAll(`.chip[data-f="${id}"]:not(.own)`)].map(b => b.dataset.v);
+  $(id).value = merge($(id).value, split(n.value).map(x => known.find(k => low(k) === low(x)) || x).join(',')).join(', ');
+  n.value = '';
+  const box = n.closest('.bad'); if (box) clearErr(box);
+  changed(); return true;
+}
+function drawOwn(id) {
+  const g = $('f-' + id).querySelector('.chips'), known = [...g.querySelectorAll('.chip:not(.own)')].map(b => low(b.dataset.v));
+  const own = split($(id).value).filter(x => !known.includes(low(x)));
+  if (g.dataset.own === JSON.stringify(own)) return;
+  g.dataset.own = JSON.stringify(own); g.querySelectorAll('.own').forEach(b => b.remove());
+  own.forEach(x => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip own'; b.dataset.f = id; b.dataset.v = x;
+    b.title = 'Silmək üçün basın'; b.append(x); b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>'); g.append(b);
+  });
+}
+let mygov = '', sending = false;
 
 function read() {
   const d = {};
   TEXT.forEach(k => d[k] = $(k).value.trim());
+  LIST.forEach(k => { if ($(k + '-n').value.trim()) d[k] = merge(d[k], $(k + '-n').value).join(', '); });
   d.istiqamet = DIRS.map(x => x[0]).filter(n => $('d'+n).checked);
   d.muqavile = (document.querySelector('[name=muqavile]:checked') || {}).value || '';
   d.mygov = mygov;
@@ -355,7 +399,7 @@ function read() {
   return d;
 }
 function fill(d) {
-  TEXT.forEach(k => { if (typeof d[k] === 'string') $(k).value = d[k]; });
+  TEXT.forEach(k => { if (typeof d[k] === 'string') { $(k).value = d[k]; if (LIST.includes(k)) $(k + '-n').value = ''; } });
   if (Array.isArray(d.istiqamet)) DIRS.forEach(([n]) => $('d'+n).checked = d.istiqamet.map(Number).includes(n));
   if ('muqavile' in d) document.querySelectorAll('[name=muqavile]').forEach(e => e.checked = e.value === d.muqavile);
   if ('mygov' in d) mygov = d.mygov || '';
@@ -365,9 +409,11 @@ function fill(d) {
 }
 function paint() {
   const d = read();
-  document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', split($(b.dataset.f).value).some(x => low(x) === low(b.textContent))));
+  LIST.forEach(drawOwn);
+  document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', split($(b.dataset.f).value).some(x => low(x) === low(b.dataset.v))));
   document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === mygov));
   $('mqnote').hidden = !['emek','her_ikisi'].includes(d.muqavile);
+  $('send').disabled = !d.tesdiq || sending; $('tq').hidden = d.tesdiq;
   let ok = 0;
   $('ready').innerHTML = NEED.map(([,t,fn]) => { const y = fn(d); ok += y; return `<li class="${y?'ok':''}">${t}</li>`; }).join('');
   $('pi').style.width = ok / NEED.length * 100 + '%';
@@ -397,6 +443,21 @@ const local = {
 };
 const say = t => $('st').textContent = $('pi').dataset.n + ' / ' + NEED.length + ' vacib bölmə hazırdır' + (t ? ' · ' + t : '');
 
+/* Aşağı zolaqdakı "yadda saxlanıldı" nişanı. Yaşıl yalnız server "qəbul etdim" deyəndən sonra yanır. */
+let savedAt = 0, svState = '';
+function ago() {
+  const s = Math.floor((Date.now() - savedAt) / 1000);
+  return s < 1 ? 'indicə' : s < 60 ? s + ' saniyə əvvəl' : s < 3600 ? Math.floor(s / 60) + ' dəqiqə əvvəl' : Math.floor(s / 3600) + ' saat əvvəl';
+}
+function sv(state) {
+  if (state !== svState) {
+    svState = state; $('sv').hidden = !state; $('sv').className = 'sv ' + state;
+    $('svt').innerHTML = { ok: '<i>Dəyişikliklər yadda</i><u>Yadda</u> saxlanıldı', wait: 'Yadda saxlanılır…', off: 'Hələ saxlanılmadı' }[state] || '';
+  }
+  $('svs').textContent = { ok: savedAt ? ago() : 'əvvəlki cavablarınız', wait: 'bir neçə saniyə', off: 'yenidən cəhd edilir' }[state] || '';
+}
+setInterval(() => { if (svState === 'ok' && savedAt) $('svs').textContent = ago(); }, 1000);
+
 async function call(action, data) {
   if (DEMO) {
     await new Promise(r => setTimeout(r, 300));
@@ -408,21 +469,22 @@ async function call(action, data) {
 async function save() {
   clearTimeout(timer);
   const d = read(), s = JSON.stringify(d);
-  if (s === last || busy) return;
-  busy = true; say('yadda saxlanılır…');
+  if (s === last) return sv(savedAt ? 'ok' : '');
+  if (busy) return;
+  busy = true; sv('wait'); let ok = true;
   try {
     const r = await call('save', d);
     if (!r.ok) throw 0;
-    last = s; mailSaved = d.email; mail();
+    last = s; savedAt = Date.now(); mailSaved = d.email; mail();
     if (!DEMO && JSON.stringify(read()) === s) local.del();
-    say('yadda saxlanıldı');
-  } catch { say('internet yoxdur, bu cihazda saxlanıldı'); timer = setTimeout(save, 20000); }
+  } catch { ok = false; sv('off'); timer = setTimeout(save, 10000); }
   busy = false;
-  if (JSON.stringify(read()) !== last) { clearTimeout(timer); timer = setTimeout(save, 6000); }
+  if (!ok) return;
+  if (JSON.stringify(read()) !== last) { clearTimeout(timer); timer = setTimeout(save, 1500); } else sv('ok');
 }
 function changed() {
-  paint(); local.set(read()); say(''); mail();
-  clearTimeout(timer); timer = setTimeout(save, document.activeElement === $('email') ? 1500 : 6000);
+  paint(); local.set(read()); say(sent ? 'dəyişiklik göndərilməyib, yenidən göndərin' : ''); mail(); sv('wait');
+  clearTimeout(timer); timer = setTimeout(save, 1500);
 }
 
 /* --- hadisələr --- */
@@ -430,21 +492,25 @@ $('app').addEventListener('input', e => {
   if (e.target.id === 'aitext' || e.target.id === 'file') return;
   const box = e.target.closest('.bad'); if (box) clearErr(box);
   const af = e.target.closest('.ai-f'); if (af) unmark(af);
+  if (e.target.dataset.n && /[,;]/.test(e.target.value) && addOwn(e.target.dataset.n)) return;
   changed();
 });
 document.addEventListener('click', e => {
   const c = e.target.closest('.chip'); if (!c || !(c.dataset.g || c.dataset.f)) return;
   if (c.dataset.g) mygov = mygov === c.dataset.g ? '' : c.dataset.g;
   else {
-    const el = $(c.dataset.f), v = split(el.value), i = v.findIndex(x => low(x) === low(c.textContent));
-    if (i < 0) v.push(c.textContent); else v.splice(i, 1);
+    const el = $(c.dataset.f), v = split(el.value), i = v.findIndex(x => low(x) === low(c.dataset.v));
+    if (i < 0) v.push(c.dataset.v); else v.splice(i, 1);
     el.value = v.join(', ');
     const box = c.closest('.bad'); if (box) clearErr(box);
   }
   changed();
 });
+/* Enter, "Əlavə et", vergül və ya xanadan çıxmaq: hamısı yazılanı siyahıya salır */
+$('form').addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (a) { addOwn(a.dataset.a); $(a.dataset.a + '-n').focus(); } });
+$('form').addEventListener('focusout', e => { const n = e.target; if (n.dataset.n) setTimeout(() => { if (document.activeElement !== n) addOwn(n.dataset.n); }, 250); });
 $('form').addEventListener('submit', e => e.preventDefault());
-$('form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[type=text]')) e.preventDefault(); });
+$('form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[type=text]')) { e.preventDefault(); if (e.target.dataset.n && !e.isComposing) addOwn(e.target.dataset.n); } });
 
 /* --- AI üçün çıxarış və geri yükləmə --- */
 const MARK = { istiqamet:'ISTIQAMET', xidmetler:'XIDMETLER', layiheler:'LAYIHELER', diller:'DILLER', bazalar:'BAZALAR', bulud:'BULUD', si:'SUNI_INTELLEKT', diger:'DIGER', olkeler:'OLKELER', musteriler:'MUSTERILER', sifarisciler:'SIFARISCILER' };
@@ -648,25 +714,25 @@ $('send').onclick = async () => {
   if (errs.length) {
     const els = errs.map(([k,t]) => markErr(k,t)).sort((a,b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
     els[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-    (els[0].querySelector('input,textarea') || els[0]).focus({ preventScroll: true });
+    (els[0].querySelector('input:not([type=hidden]),textarea') || els[0]).focus({ preventScroll: true });
     return say('qırmızı ilə işarələnən yerləri tamamlayın');
   }
   clearTimeout(timer);
-  $('send').disabled = true; say('göndərilir…');
+  sending = $('send').disabled = true; say('göndərilir…');
   try {
     const r = await call('submit', d);
     if (!r.ok) throw 0;
-    last = JSON.stringify(d); sent = true; if (!DEMO) local.del();
+    last = JSON.stringify(d); savedAt = Date.now(); sv('ok'); sent = true; if (!DEMO) local.del();
     show('Təşəkkür edirik, cavablarınız çatdı', 'Fəaliyyət planınızı hazırlayıb sizinlə əlaqə saxlayacağıq. Planı göndərməzdən əvvəl oxuyub təsdiqləyəcəksiniz.', 'Cavablarıma bax', open);
   } catch { say('göndərilmədi, internetə qoşulub yenidən cəhd edin'); }
-  $('send').disabled = false;
+  sending = false; paint();
 };
 function show(t, p, b, fn) {
   $('app').hidden = $('bar').hidden = true; $('msg').hidden = false;
   $('mt').textContent = t; $('mp').textContent = p; $('mb').hidden = !b; $('mb').textContent = b || ''; $('mb').onclick = fn;
   scrollTo(0, 0);
 }
-function open() { $('msg').hidden = true; $('app').hidden = $('bar').hidden = false; paint(); say(sent ? 'göndərilib, dəyişsəniz yenidən göndərin' : ''); }
+function open(edited) { $('msg').hidden = true; $('app').hidden = $('bar').hidden = false; paint(); say(edited === true ? 'dəyişiklik göndərilməyib, yenidən göndərin' : sent ? 'göndərilib, dəyişsəniz yenidən göndərin' : ''); }
 
 async function start() {
   $('demo').hidden = !DEMO;
@@ -677,10 +743,11 @@ async function start() {
   $('ad').textContent = r.ad; $('voen').textContent = r.voen;
   fill({ email: r.email || '', ...(r.cavab || {}) });
   last = JSON.stringify(read()); mailOld = mailSaved = $('email').value.trim();
-  const l = local.get(); if (l) { fill(l); if (JSON.stringify(read()) !== last) timer = setTimeout(save, 6000); }
+  const l = local.get(); if (l) { fill(l); if (JSON.stringify(read()) !== last) { sv('wait'); timer = setTimeout(save, 1500); } }
   mail();
-  sent = r.status === 'Göndərilib';
-  open();
+  if (!svState && /^(Doldurulur|Göndərilib|Dəyişdirilir)$/.test(r.status)) sv('ok');
+  sent = r.status === 'Göndərilib' || r.status === 'Dəyişdirilir';
+  open(r.status === 'Dəyişdirilir');
 }
 start();
 }
