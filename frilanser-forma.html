@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texnopark: fəaliyyət planı forması | Best Think</title>
+<!-- Şəxsi linklə açılan səhifədir: axtarışda görünmür, statistika kodu qəsdən qoşulmayıb. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{color-scheme:only light;--navy:#0c1d36;--blue:#2466d3;--blue-d:#1b4fb0;--pale:#f5f8fc;--tint:#eaf1fd;--ink:#13233e;--mute:#56657d;--line:#d5deea;--green:#0b7f4b;--green-t:#e3f6ec;--red:#b3261e;--red-t:#fdecea;--amber:#7a4b00;--amber-t:#fff4dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:96px}
+h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.top{background:var(--navy);color:#fff;padding:20px 0 84px}
+.top img{height:44px;display:block}
+.top h1{font-size:clamp(27px,4.6vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:28px 0 10px;max-width:17em;text-wrap:balance}
+.top p{color:#d3deee;max-width:58ch}
+
+.me{background:#fff;border-radius:18px;margin-top:-56px;padding:20px 22px;display:grid;grid-template-columns:1fr .75fr 1.6fr;gap:16px;box-shadow:0 10px 30px #0c1d361f}
+.me span,.me label{display:block;font-size:14px;line-height:20px;color:var(--mute);margin-bottom:4px}
+/* Qayda: üç xananın yuxarı və aşağı xətləri həmişə eyni səviyyədədir (hamısı 48px) */
+.me b{display:flex;align-items:center;height:48px;overflow:hidden;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--pale);font-size:17px;line-height:1.2;overflow-wrap:break-word}
+.me .mail input{font-size:17px;font-weight:700;height:48px;padding-block:0;display:block}
+.mail{position:relative}
+.mail input{padding-right:50px;text-overflow:ellipsis}.mail.ok input{padding-right:84px}
+.mail button{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:var(--blue);display:grid;place-items:center;border-radius:10px}
+.mail button:hover{background:var(--tint)}
+.mail svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mail .tick{position:absolute;right:50px;top:12px;width:24px;height:24px;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+.mail .tick circle{fill:var(--green);stroke:none}.mail .tick path{stroke:#fff;stroke-width:2.4}
+.mail.ok .tick{opacity:1;transform:none}
+.mail.warn input{border-color:#d99a00;background:#fffaf0}
+.mailh{font-size:15px;margin-top:6px}.mailh:empty{display:none}
+.mail.warn+.mailh{background:var(--amber-t);color:var(--amber);border-radius:10px;padding:8px 12px;font-weight:600}
+.mail.ok+.mailh{color:var(--green)}
+.bad .mailh{display:none}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;margin-top:28px;align-items:start}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:6px 0 16px;font-size:15px}
+.f{margin-top:20px}
+.f>label:not(.ck),.lab{display:block;font-weight:650;margin-bottom:4px}
+.req{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:14px;line-height:1;letter-spacing:0;vertical-align:2px;margin-left:4px}
+h2 .req{vertical-align:3px}
+.leg{color:var(--mute);font-size:15px;margin:0 0 12px 4px}.leg .req{margin:0 4px 0 0}
+.opt{color:var(--mute);font-weight:400;font-size:14px}
+input[type=text],input[type=email],textarea{width:100%;border:1.5px solid #b9c6d8;border-radius:12px;background:#fff;padding:12px 14px;min-height:48px}
+textarea{min-height:120px;resize:vertical;display:block}
+input:focus,textarea:focus{border-color:var(--blue);outline:3px solid #cfe0ff}
+.bad input[type=text],.bad input[type=email],.bad textarea{border-color:var(--red)}
+.err{color:var(--red);font-size:14px;margin-top:6px}
+details{margin:6px 0 8px;font-size:15px}
+summary{cursor:pointer;color:var(--blue);font-weight:600;padding:6px 0;width:fit-content}
+details div{background:var(--tint);border-radius:12px;padding:12px 14px}
+
+.dirs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dir{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:14px 14px 14px 48px;cursor:pointer;display:block;transition:background .15s,border-color .15s}
+.dir:hover{border-color:var(--blue)}
+.dir input{position:absolute;left:14px;top:16px;width:22px;height:22px;margin:0}
+.dir b{display:block;line-height:1.3}
+.dir small{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:4px}
+.dir:has(input:checked){border-color:var(--blue);background:var(--tint)}
+.dir:has(input:focus-visible){outline:3px solid #7fb0ff}
+/* seçim qutuları: cihazın qaranlıq rejimindən asılı olmayaraq içi ağ, kənarı tünd */
+input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;background:#fff center/14px no-repeat;border:2px solid var(--ink);border-radius:6px;cursor:pointer}
+input[type=radio]{border-radius:50%}
+input[type=checkbox]:checked{background-color:var(--blue);border-color:var(--blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.3 3.3L13 5'/%3E%3C/svg%3E")}
+input[type=radio]:checked{border:7px solid var(--blue)}
+.note{border-radius:12px;padding:12px 14px;font-size:15px;margin-top:14px;background:var(--amber-t);color:var(--amber)}
+.bad .dirs{outline:2px solid var(--red);outline-offset:6px;border-radius:14px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;min-height:40px}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.radios{display:grid;gap:8px}
+.ck{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;margin:1px 0 0}
+.ck:has(input:checked){border-color:var(--blue);background:var(--tint)}
+
+aside{position:sticky;top:20px}
+aside section{padding:20px}
+aside h2{font-size:18px}
+.ready{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
+.ready li{padding:7px 0 7px 30px;position:relative;color:var(--mute)}
+.ready li::before{content:"";position:absolute;left:0;top:10px;width:18px;height:18px;border-radius:50%;border:2px solid #a9b7ca}
+.ready li.ok{color:var(--ink)}
+.ready li.ok::before{background:var(--green);border-color:var(--green)}
+.ready li.ok::after{content:"";position:absolute;left:6px;top:13px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.crit{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.crit li{padding:10px 0;border-top:1px solid var(--line)}
+.crit b{display:block}
+.crit span{color:var(--mute)}
+
+.ai{background:var(--navy);color:#fff;border:0}
+.ai .sub{color:#d3deee}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);gap:8px}
+.steps li{display:flex;flex-direction:column;background:#ffffff12;border:1px solid #ffffff2e;border-radius:14px;padding:16px}
+.steps .a{background:none;border:0;padding:0;align-items:center;justify-content:center}
+.arr{width:28px;height:28px;fill:none;stroke:#7ee2ae;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.steps .n{width:30px;height:30px;border-radius:50%;background:#7ee2ae;color:#062a1a;font-weight:800;display:grid;place-items:center;margin-bottom:10px}
+.steps h3{font-size:17px;line-height:1.3;min-height:2.6em}
+.steps p{color:#d3deee;font-size:15px;line-height:1.45;margin:6px 0 14px;flex:1}
+.hm{border:0;background:none;color:#7ee2ae;font-weight:700;padding:0 2px;margin:0 -2px;line-height:1.2;text-decoration:underline dashed 2px;text-underline-offset:4px;border-radius:5px}
+.hm:hover,.hm[aria-expanded=true]{background:#7ee2ae;color:#062a1a;text-decoration:none}
+.res{scroll-margin:90px 0 120px}
+.steps .btn{width:100%;padding-inline:8px}
+.ln{border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:40px;margin-bottom:-8px}
+@media(max-width:640px),(min-width:901px) and (max-width:1060px){.steps{grid-template-columns:minmax(0,1fr)}.steps .a{height:30px}.steps h3{min-height:0}.arr{transform:rotate(90deg)}}
+.ai .row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:46px;font-weight:700;background:var(--blue);color:#fff}
+.btn:hover{background:var(--blue-d)}
+.btn.lt{background:#fff;color:var(--navy)}
+.btn.lt:hover{background:#dfe9f8}
+.btn.gh{background:transparent;color:#fff;border:1.5px solid #ffffff80}
+.btn.gh:hover{background:#ffffff1c}
+.btn[disabled]{opacity:.55;cursor:default}
+.paste{margin-top:16px;background:#fff;color:var(--ink);border-radius:14px;padding:16px}
+.paste .row{margin-top:12px}
+.paste .btn.gh{color:var(--blue);border-color:#b9c6d8}
+.paste .btn.gh:hover{background:var(--tint)}
+.res{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:15px;background:var(--green-t);color:#064a2b}
+.res p{margin-bottom:6px;color:inherit}.res .chip{color:var(--ink)}.res .q{margin-top:8px;background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink)}
+.aih{color:var(--blue);font-size:14px;margin-top:6px}.ai-f input[type=text],.ai-f textarea,.ai-f .dirs{box-shadow:0 0 0 2px #9cc0ff;border-radius:12px}
+.res.no{background:var(--red-t);color:var(--red)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .w{display:flex;align-items:center;gap:18px}
+.prog{flex:1}
+.prog div{height:8px;border-radius:9px;background:#dfe6f0;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.prog span{font-size:14px;color:var(--mute);display:block;margin-bottom:5px}
+.msg{max-width:640px;margin:40px auto;text-align:center;padding:36px 28px}
+.msg h2{font-size:26px;margin-bottom:10px}
+.msg p{color:var(--mute);margin-bottom:18px}
+.demo{background:var(--amber-t);color:var(--amber);text-align:center;padding:10px 20px;font-size:15px}
+
+@media(max-width:900px){.me{gap:12px;padding:18px}.me b,.me .mail input{font-size:16px;padding-left:12px}.me b{padding-right:8px}}
+@media(max-width:660px){.me{grid-template-columns:1.3fr 1fr;gap:12px 10px;padding:16px}.me div:last-child:not(.mail){grid-column:1/-1}}
+@media(max-width:360px){.me{grid-template-columns:1.1fr 1fr}.me b{font-size:14.5px;padding-inline:9px 4px}.me .mail input{font-size:16px;font-weight:600}}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}aside{display:none}}
+@media(min-width:901px){.m2{display:none}}
+.m2{padding-block:10px!important}.m2 h2{display:none}.m2 .crit{margin:0}.m2 .crit li:first-child{border:0;padding-top:0}
+@media(max-width:640px){.dirs{grid-template-columns:minmax(0,1fr)}section{padding:20px 16px}.w{padding:0 14px}.bar .w{gap:12px}.prog span{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Nümunə görünüşdür. Məlumatlar uydurmadır, heç yerə göndərilmir.</div>
+<header class="top"><div class="w">
+  <img src="assets/brand/bestthink-ufuqi-tund-fon.svg" alt="Best Think Konsaltinq">
+  <h1>Texnopark üçün fəaliyyət planınızı birlikdə hazırlayaq</h1>
+  <p>Zəhmət olmasa aşağıdakı suallara qısa cavab qeyd edin, daha sonra cavablar əsasında fəaliyyət planı hazırlanacaq. Bütün qeydlər avtomatik yadda saxlanılır, istədiyiniz vaxt bu linkə qayıdıb davam edə bilərsiniz.</p>
+</div></header>
+
+<main class="w" id="app" hidden>
+  <div class="me">
+    <div><span>Ad, soyad</span><b id="ad"></b></div>
+    <div><span>VÖEN</span><b id="voen"></b></div>
+    <div id="f-email"><label for="email">E-poçt</label>
+      <div class="mail" id="mail"><input type="email" id="email" autocomplete="email" inputmode="email" placeholder="ad@numune.com" aria-describedby="mailh">
+        <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.4 3.4L17 9"/></svg>
+        <button type="button" id="pen" aria-label="E-poçtu dəyiş" title="E-poçtu dəyiş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.2 4.3a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19 4 20zM14.5 6l3.5 3.5"/></svg></button>
+      </div><p class="mailh" id="mailh" role="status"></p></div>
+  </div>
+
+  <div class="cols">
+  <form id="form" novalidate>
+    <section class="ai">
+      <h2>Formanı AI alətiniz ilə doldurmaq istəyirsiniz?</h2>
+      <p class="sub">İstifadə etdiyiniz istənilən AI aləti uyğundur: ChatGPT, Claude, Gemini və ya başqası. Məxfilik üçün fayla adınız və VÖEN-iniz yazılmır.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>Formanı yükləyin</h3><p>Suallar və AI üçün təlimat faylın içindədir.</p>
+          <button type="button" class="btn lt" id="dl">Formanı yüklə</button><button type="button" class="ln" id="cp">və ya mətni kopyala</button></li>
+        <li class="a" aria-hidden="true"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
+        <li><span class="n">2</span><h3>AI alətinizə göndərin</h3><p>Faylı <button type="button" class="hm" id="hm" aria-expanded="false" aria-controls="res">hazır mesajla</button> birlikdə göndərin, suallarına cavab verin.</p>
+          <button type="button" class="btn lt" id="ms">Mesajı kopyala</button><button type="button" class="ln" id="mv">mesaja bax</button></li>
+        <li class="a" aria-hidden="true"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></li>
+        <li><span class="n">3</span><h3>Cavabı geri yükləyin</h3><p>Xanalar avtomatik dolacaq, sonra yoxlayıb göndərin.</p>
+          <button type="button" class="btn lt" id="op" aria-expanded="false" aria-controls="paste">Cavabı yapışdır</button><button type="button" class="ln" id="pick">və ya fayl seç</button></li>
+      </ol>
+      <input type="file" id="file" accept=".txt,.md,.json,.docx,text/plain,text/markdown,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+      <div class="paste" id="paste" hidden>
+        <label class="lab" for="aitext">AI-ın cavabını bura yapışdırın</label>
+        <textarea id="aitext" placeholder="[[ISTIQAMET]] 1, 5 ..."></textarea>
+        <div class="row">
+          <button type="button" class="btn" id="apply">Xanaları doldur</button>
+        </div>
+      </div>
+      <div class="res" id="res" role="status" hidden></div>
+    </section>
+
+    <section class="m2"><details><summary>Nəyə baxılır? Doldurmazdan əvvəl oxuyun</summary><div id="crit2"></div></details></section>
+
+    <p class="leg"><span class="req" aria-hidden="true">!</span> işarəsi olan suallar vacibdir.</p>
+
+    <section id="f-istiqamet">
+      <h2>1. Fəaliyyət istiqaməti <span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span></h2>
+      <p class="sub">Fəaliyyətiniz aşağıdakılardan <b>ən azı birinə</b> uyğun olmalıdır. Zəhmət olmasa, bir və ya bir neçəsini seçin.</p>
+      <div class="dirs" id="dirs"></div>
+      <div class="note">Yalnız həqiqətən gördüyünüz işi seçin. Yoxlamada faktiki iş seçdiyiniz istiqamətə uyğun gəlməsə, status ləğv oluna bilər. Yalnız İT məsləhəti, audit və ya təlim verirsinizsə, bu istiqamət hüquqi şəxslər üçündür. Belə halda bizə yazın.</div>
+    </section>
+
+    <section>
+      <h2>2. Xidmətləriniz və layihələriniz</h2>
+      <p class="sub">Planın əsas hissəsi budur.</p>
+      <div class="f" id="f-xidmetler">
+        <label for="xidmetler">Hansı xidmətləri göstərirsiniz? <span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span></label>
+        <details><summary>Necə yazım?</summary><div>2–4 cümlə kifayətdir: nə hazırlayırsınız, hansı sahə üçün, hansı problemi həll edir.<br><br><b>Nümunə:</b> Logistika şirkətləri üçün sifarişlərin izlənməsi sistemləri hazırlayıram. Sistem anbar, sürücü və müştəri məlumatlarını bir yerdə birləşdirir və əl işini azaldır.</div></details>
+        <textarea id="xidmetler" rows="5"></textarea>
+      </div>
+      <div class="f" id="f-layiheler">
+        <label for="layiheler">Son layihələrinizdən 1–2 nümunə <span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span></label>
+        <details><summary>Necə yazım?</summary><div>Hər layihə üçün 1–2 cümlə: sistem nə edir, sizin rolunuz nədir. Layihə məxfidirsə, ad yazmayın. Öz məhsulunuz varsa, onu da qeyd edin.</div></details>
+        <textarea id="layiheler" rows="4"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Texnologiyalar</h2>
+      <p class="sub">Siyahıdan seçin, olmayanı xanaya özünüz yazın. Yalnız həqiqətən istifadə etdiklərinizi göstərin.</p>
+      <div id="tech"></div>
+    </section>
+
+    <section>
+      <h2>4. Hədəf bazar və müştərilər</h2>
+      <p class="sub">Xaricə göstərilən xidmət plan üçün üstünlükdür, amma məcburi deyil.</p>
+      <div id="market"></div>
+      <div class="f" id="f-sifarisciler">
+        <label for="sifarisciler">Hazırkı sifarişçiləriniz <span class="opt">istəyə görə</span></label>
+        <p class="sub" style="margin:0 0 8px">Şirkətin adı, ölkəsi və sahəsi. Hər birini yeni sətirdə yazın.</p>
+        <textarea id="sifarisciler" rows="3"></textarea>
+      </div>
+      <div class="f" id="f-muqavile">
+        <div class="lab" id="l-m">Sifarişçilərlə hansı müqavilə ilə işləyirsiniz? <span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span></div>
+        <div class="radios" role="radiogroup" aria-labelledby="l-m">
+          <label class="ck"><input type="radio" name="muqavile" value="xidmet" id="mq1"><span>Xidmət müqaviləsi (podratçı, frilanser kimi)</span></label>
+          <label class="ck"><input type="radio" name="muqavile" value="emek" id="mq2"><span>Əmək müqaviləsi (ştatda işçi kimi)</span></label>
+          <label class="ck"><input type="radio" name="muqavile" value="her_ikisi" id="mq3"><span>Hər ikisi var</span></label>
+          <label class="ck"><input type="radio" name="muqavile" value="bilmirem" id="mq4"><span>Dəqiq bilmirəm</span></label>
+        </div>
+        <div class="note" id="mqnote" hidden>Vergi güzəşti xidmət müqaviləsi üzrə gəlirə aiddir, əməkhaqqına aid deyil. Formanı doldurub göndərin, vəziyyətinizi sizinlə ayrıca müzakirə edəcəyik.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Son addım</h2>
+      <div class="f" id="f-mygov">
+        <div class="lab" id="l-g">mygov ID hesabınız aktivdir? <span class="opt">istəyə görə</span></div>
+        <p class="sub" style="margin:0 0 8px">Texnoparka müraciət bu hesabla verilir.</p>
+        <div class="chips" role="group" aria-labelledby="l-g" id="mygov"></div>
+      </div>
+      <div class="f radios">
+        <label class="ck"><input type="checkbox" id="emekdasliq"><span>Digər texnopark rezidentləri ilə əməkdaşlığa açığam. Bunu planda qeyd edə bilərsiniz.</span></label>
+        <div id="f-tesdiq"><label class="ck"><input type="checkbox" id="tesdiq"><span>Yazdığım məlumatlar həqiqətə uyğundur və fəaliyyət planımda istifadə oluna bilər. <span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span></span></label></div>
+      </div>
+    </section>
+
+  </form>
+
+  <aside>
+    <section><h2>Planınızın hazırlığı</h2><ul class="ready" id="ready"></ul></section>
+    <section class="c2" id="crit1"></section>
+  </aside>
+  </div>
+</main>
+
+<div class="w"><section class="msg" id="msg"><h2 id="mt">Formanız açılır…</h2><p id="mp">Bir neçə saniyə çəkə bilər.</p><button class="btn" id="mb" hidden></button></section></div>
+
+<div class="bar" id="bar" hidden><div class="w">
+  <div class="prog"><span id="st" role="status"></span><div><i id="pi"></i></div></div>
+  <button type="button" class="btn" id="send">Göndər</button>
+</div></div>
+
+<script>
+{
+/* Google Apps Script ünvanı. Boşdursa və ya link #numune ilə açılırsa, nümunə rejimi işləyir. */
+const API = 'https://script.google.com/macros/s/AKfycby5KHG2xxQophK1eEx5RlvYKFqtgPWxsSIROIaayxdksyWDprroetyTfxC3bXTw0xsn/exec';
+
+const $ = id => document.getElementById(id);
+const hash = location.hash.slice(1);
+const token = (hash.match(/^k=([A-Za-z0-9-]{20,64})$/) || [])[1] || '';
+const DEMO = !API || hash === 'numune';
+const KEY = 'bt-frilanser-' + (DEMO ? 'numune' : token);
+
+const DIRS = [
+  [1,'Proqram təminatı və sistem inteqrasiyası','Veb və mobil tətbiqlər, platformalar, API. Maliyyə, səhiyyə, aviasiya və digər sahələr üçün həllər.'],
+  [2,'Oyun və yaradıcı texnologiyalar','Oyunlar, animasiya, VR/AR, tədris platformaları.'],
+  [3,'IoT, robototexnika, ağıllı sistemlər','Sensorlar, telemetriya, məsafədən monitorinq, mikroelektronika.'],
+  [4,'Süni intellekt və məlumatların təhlili','Generativ modellər, proqnozlaşdırma, avtomatlaşdırma.'],
+  [5,'Bulud, məlumat və rəqəmsal platformalar','SaaS, PaaS, IaaS, böyük məlumatlar, onlayn platformalar, blokçeyn.'],
+  [6,'Kibertəhlükəsizlik','Şifrələmə, təhlükəsizlik monitorinqi, zəifliklərin aşkarlanması, rəqəmsal identifikasiya.']
+];
+const TAGS = {
+  tech: [
+    ['diller','Proqramlaşdırma dilləri və framework-lər',1,['JavaScript','TypeScript','Python','Java','C#','PHP','Go','Kotlin','Swift','React','Angular','Vue','Next.js','Node.js','Spring Boot','.NET','Laravel','Django','Flutter','React Native']],
+    ['bazalar','Verilənlər bazaları',0,['PostgreSQL','MySQL','SQL Server','Oracle','MongoDB','Redis','Elasticsearch']],
+    ['bulud','Bulud və infrastruktur',0,['AWS','Azure','Google Cloud','DigitalOcean','Docker','Kubernetes','CI/CD','Linux']],
+    ['si','Süni intellekt alətləri',0,['OpenAI API','Claude API','Gemini API','PyTorch','TensorFlow','LangChain']],
+    ['diger','Digər texnologiyalar',0,[]]
+  ],
+  market: [
+    ['olkeler','Hədəf bazar: ölkələr və regionlar',1,['Azərbaycan','ABŞ','Avropa İttifaqı','Böyük Britaniya','Almaniya','Türkiyə','BƏƏ','Qlobal']],
+    ['musteriler','Müştəri dairəsi: hansı tip şirkətlər?',1,['Proqram təminatı şirkətləri','Banklar və fintech','Startaplar','E-ticarət','Logistika və nəqliyyat','Səyahət və aviasiya','Səhiyyə','Təhsil','Dövlət qurumları']]
+  ]
+};
+const TEXT = ['email','xidmetler','layiheler','diller','bazalar','bulud','si','diger','olkeler','musteriler','sifarisciler'];
+const NEED = [
+  ['email','E-poçt',d => mailOk(d.email),'Düzgün e-poçt ünvanı yazın.'],
+  ['istiqamet','Fəaliyyət istiqaməti',d => d.istiqamet.length > 0,'Ən azı bir istiqamət seçin.'],
+  ['xidmetler','Xidmətlərin təsviri',d => d.xidmetler.trim().length >= 60,'Bir az ətraflı yazın: ən azı 2 cümlə.'],
+  ['layiheler','Layihə nümunəsi',d => d.layiheler.trim().length >= 30,'Ən azı bir layihəni 1–2 cümlə ilə yazın. Məxfidirsə, ad yazmayın.'],
+  ['diller','Texnologiyalar',d => !!d.diller.trim(),'Ən azı bir texnologiya göstərin.'],
+  ['olkeler','Hədəf bazar',d => !!d.olkeler.trim(),'Ən azı bir ölkə və ya region göstərin.'],
+  ['musteriler','Müştəri dairəsi',d => !!d.musteriler.trim(),'Hansı tip şirkətlərlə işlədiyinizi göstərin.'],
+  ['muqavile','Müqavilənin növü',d => !!d.muqavile,'Müqavilənin növünü seçin.'],
+  ['tesdiq','Təsdiq',d => d.tesdiq,'Göndərmək üçün bunu təsdiqləyin.']
+];
+const CRIT = `<h2>Nəyə baxılır?</h2><ul class="crit">
+<li><b>İstiqamətə uyğunluq</b><span>Ən vacibi. Yazdığınız iş seçdiyiniz istiqamətə aydın uyğun gəlməlidir.</span></li>
+<li><b>Planın tam olması</b><span>Üç məlumat tələb olunur: xidmətlər, rəqəmsal texnologiyalar, hədəf bazar və müştərilər.</span></li>
+<li><b>Rəqəmsal yönüm</b><span>İşinizin nəyi avtomatlaşdırdığını və ya yaxşılaşdırdığını göstərin.</span></li>
+<li><b>İxrac imkanı</b><span>Xarici müştəriniz və ya hədəf ölkəniz varsa, yazın.</span></li>
+</ul><p class="sub" style="margin:12px 0 0">Son iki bənd rəsmi olaraq biznes-planlar üçün yazılıb, amma planı gücləndirir. Qərarı dövlət qurumu verir.</p>`;
+$('crit1').innerHTML = $('crit2').innerHTML = CRIT;
+
+/* --- xanaların qurulması --- */
+$('dirs').innerHTML = DIRS.map(([n,t,s]) => `<label class="dir"><input type="checkbox" id="d${n}" value="${n}"><b>${n}. ${t}</b><small>${s}</small></label>`).join('');
+for (const g in TAGS) $(g).innerHTML = TAGS[g].map(([id,t,r,tags]) => `<div class="f" id="f-${id}"><label for="${id}">${t} ${r?`<span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span>`:'<span class="opt">istəyə görə</span>'}</label>${tags.length?`<div class="chips" role="group" aria-label="${t}">${tags.map(x=>`<button type="button" class="chip" data-f="${id}" aria-pressed="false">${x}</button>`).join('')}</div>`:''}<input type="text" id="${id}" placeholder="Vergüllə ayıraraq yazın"></div>`).join('');
+$('mygov').innerHTML = [['beli','Bəli'],['xeyr','Xeyr'],['bilmirem','Bilmirəm']].map(([v,t]) => `<button type="button" class="chip" data-g="${v}" aria-pressed="false">${t}</button>`).join('');
+
+const split = s => s.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+const low = s => s.toLocaleLowerCase('az');
+let mygov = '';
+
+function read() {
+  const d = {};
+  TEXT.forEach(k => d[k] = $(k).value.trim());
+  d.istiqamet = DIRS.map(x => x[0]).filter(n => $('d'+n).checked);
+  d.muqavile = (document.querySelector('[name=muqavile]:checked') || {}).value || '';
+  d.mygov = mygov;
+  d.emekdasliq = $('emekdasliq').checked;
+  d.tesdiq = $('tesdiq').checked;
+  return d;
+}
+function fill(d) {
+  TEXT.forEach(k => { if (typeof d[k] === 'string') $(k).value = d[k]; });
+  if (Array.isArray(d.istiqamet)) DIRS.forEach(([n]) => $('d'+n).checked = d.istiqamet.map(Number).includes(n));
+  if ('muqavile' in d) document.querySelectorAll('[name=muqavile]').forEach(e => e.checked = e.value === d.muqavile);
+  if ('mygov' in d) mygov = d.mygov || '';
+  if ('emekdasliq' in d) $('emekdasliq').checked = !!d.emekdasliq;
+  if ('tesdiq' in d) $('tesdiq').checked = !!d.tesdiq;
+  paint();
+}
+function paint() {
+  const d = read();
+  document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', split($(b.dataset.f).value).some(x => low(x) === low(b.textContent))));
+  document.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === mygov));
+  $('mqnote').hidden = !['emek','her_ikisi'].includes(d.muqavile);
+  let ok = 0;
+  $('ready').innerHTML = NEED.map(([,t,fn]) => { const y = fn(d); ok += y; return `<li class="${y?'ok':''}">${t}</li>`; }).join('');
+  $('pi').style.width = ok / NEED.length * 100 + '%';
+  $('pi').dataset.n = ok;
+  return ok;
+}
+
+/* --- e-poçt: boşdursa sarı xəbərdarlıq, dəyişib saxlanılanda yaşıl işarə --- */
+let mailOld = null, mailSaved = null;
+const mailOk = v => /^\S+@\S+\.\S{2,}$/.test(v);
+function mail(blur) {
+  const v = $('email').value.trim(), box = $('mail'), half = v && !mailOk(v) && blur;
+  const ok = mailOk(v) && v === mailSaved && v !== mailOld;
+  box.classList.toggle('ok', ok); box.classList.toggle('warn', !v || !!half);
+  const h = !v ? 'Zəhmət olmasa, e-poçt ünvanınızı qeyd edin.' : half ? 'E-poçt ünvanını tam yazın.' : ok ? 'Yadda saxlanıldı' : '';
+  if ($('mailh').textContent !== h) $('mailh').textContent = h;
+}
+$('pen').onclick = () => { const e = $('email'); e.focus(); try { e.setSelectionRange(e.value.length, e.value.length); } catch {} };
+$('email').addEventListener('blur', () => { mail(true); if (mailOk($('email').value.trim())) save(); });
+
+/* --- yadda saxlama --- */
+let timer, last = '', busy = false, sent = false;
+const local = {
+  get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } },
+  set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} },
+  del() { try { localStorage.removeItem(KEY); } catch {} }
+};
+const say = t => $('st').textContent = $('pi').dataset.n + ' / ' + NEED.length + ' vacib bölmə hazırdır' + (t ? ' · ' + t : '');
+
+async function call(action, data) {
+  if (DEMO) {
+    await new Promise(r => setTimeout(r, 300));
+    return { ok: true, ad: 'Nümunə Frilanser', voen: '0000000000', email: 'numune@example.com', cavab: null, status: 'Yeni' };
+  }
+  const r = await fetch(API, { method: 'POST', body: JSON.stringify({ action, token, data }) });
+  return r.json();
+}
+async function save() {
+  clearTimeout(timer);
+  const d = read(), s = JSON.stringify(d);
+  if (s === last || busy) return;
+  busy = true; say('yadda saxlanılır…');
+  try {
+    const r = await call('save', d);
+    if (!r.ok) throw 0;
+    last = s; mailSaved = d.email; mail();
+    if (!DEMO && JSON.stringify(read()) === s) local.del();
+    say('yadda saxlanıldı');
+  } catch { say('internet yoxdur, bu cihazda saxlanıldı'); timer = setTimeout(save, 20000); }
+  busy = false;
+  if (JSON.stringify(read()) !== last) { clearTimeout(timer); timer = setTimeout(save, 6000); }
+}
+function changed() {
+  paint(); local.set(read()); say(''); mail();
+  clearTimeout(timer); timer = setTimeout(save, document.activeElement === $('email') ? 1500 : 6000);
+}
+
+/* --- hadisələr --- */
+$('app').addEventListener('input', e => {
+  if (e.target.id === 'aitext' || e.target.id === 'file') return;
+  const box = e.target.closest('.bad'); if (box) clearErr(box);
+  const af = e.target.closest('.ai-f'); if (af) unmark(af);
+  changed();
+});
+document.addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c || !(c.dataset.g || c.dataset.f)) return;
+  if (c.dataset.g) mygov = mygov === c.dataset.g ? '' : c.dataset.g;
+  else {
+    const el = $(c.dataset.f), v = split(el.value), i = v.findIndex(x => low(x) === low(c.textContent));
+    if (i < 0) v.push(c.textContent); else v.splice(i, 1);
+    el.value = v.join(', ');
+    const box = c.closest('.bad'); if (box) clearErr(box);
+  }
+  changed();
+});
+$('form').addEventListener('submit', e => e.preventDefault());
+$('form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input[type=text]')) e.preventDefault(); });
+
+/* --- AI üçün çıxarış və geri yükləmə --- */
+const MARK = { istiqamet:'ISTIQAMET', xidmetler:'XIDMETLER', layiheler:'LAYIHELER', diller:'DILLER', bazalar:'BAZALAR', bulud:'BULUD', si:'SUNI_INTELLEKT', diger:'DIGER', olkeler:'OLKELER', musteriler:'MUSTERILER', sifarisciler:'SIFARISCILER' };
+const ASK = {
+  istiqamet:'Uyğun istiqamətlərin yalnız rəqəmləri, vergüllə (1–6). VACİB',
+  xidmetler:'2–4 cümlə: nə hazırlayıram, hansı sahə üçün, hansı problemi həll edir. VACİB',
+  layiheler:'Son 1–2 layihə, hər biri 1–2 cümlə: sistem nə edir, mənim rolum nədir. Məxfidirsə, ad yazılmır. VACİB',
+  diller:'Proqramlaşdırma dilləri və framework-lər, vergüllə. VACİB',
+  bazalar:'Verilənlər bazaları, vergüllə',
+  bulud:'Bulud və infrastruktur, vergüllə',
+  si:'İstifadə etdiyim süni intellekt alətləri, vergüllə',
+  diger:'Digər texnologiyalar, vergüllə',
+  olkeler:'Hədəf ölkələr və regionlar, vergüllə. VACİB',
+  musteriler:'Müştəri dairəsi: hansı tip şirkətlər, vergüllə. VACİB',
+  sifarisciler:'Hazırkı sifarişçilər: şirkət, ölkə, sahə. Hər biri yeni sətirdə'
+};
+const AI_MESAJ = 'Əlavə etdiyim "Texnopark_forma.txt" faylını tam oxu və içindəki təlimata əməl et. Əvvəlcə çatmayan məlumatları mənə sualla ver, cavablarımı gözlə. Heç nə uydurma. Sonda yalnız doldurulmuş "CAVAB FORMASI" hissəsini bir kod bloku içində, sadə mətn kimi yaz. [[...]] işarələrini olduğu kimi saxla.';
+function exportText() {
+  const d = read();
+  return `TEXNOPARK REZİDENTLİYİ: FƏALİYYƏT PLANI ÜÇÜN SUALLAR
+
+AI ALƏTİNƏ TƏLİMAT
+Mən proqram təminatı sahəsində frilanserəm. Aşağıdakı xanaları doldurmağa kömək et. Cavablarım əsasında texnoparka təqdim ediləcək fəaliyyət planı yazılacaq.
+1. Yalnız mənim verdiyim real məlumatdan istifadə et. Heç bir texnologiya, şirkət, layihə və ya rəqəm uydurma.
+2. Məlumat çatmırsa, əvvəlcə məndən soruş və cavabımı gözlə. Kvadrat mötərizədə nümunə və ya "məsələn" kimi boş yer saxlama.
+3. Azərbaycan dilində, sadə və konkret yaz.
+4. İşimin nəyi avtomatlaşdırdığını və ya yaxşılaşdırdığını göstər. İşçi götürmək və ya iş yeri açmaq barədə heç nə yazma.
+
+CAVABIN FORMATI (ÇOX VACİB: cavabı proqram avtomatik oxuyur)
+- Yalnız ən aşağıdakı CAVAB FORMASI hissəsini doldurub qaytar, bir kod bloku içində, sadə mətn kimi.
+- İkiqat kvadrat mötərizədəki işarələri hərfi-hərfinə saxla. Tərcümə etmə, adını və sırasını dəyişmə, heç birini silmə.
+- Cavabı işarənin altındakı sətirdən başla. Məlumat yoxdursa, altını boş saxla.
+- Cədvəl, başlıq, qalın yazı, izah və mənbə əlavə etmə. Word və ya PDF yox, mətn (.txt) ver.
+Düzgün nümunə:
+[[ISTIQAMET]]
+1, 4
+[[DILLER]]
+Python, Django
+
+NƏYƏ BAXILIR
+- Əsas şərt: iş aşağıdakı istiqamətlərdən ən azı birinə aydın uyğun gəlməlidir.
+- Plan üç məlumatı əhatə etməlidir: xidmətlərin qısa təsviri, rəqəmsal texnologiyalar, hədəf bazar və müştəri dairəsi.
+- Rəqəmsal yönüm və xarici bazara çıxış planı gücləndirir.
+
+İSTİQAMƏTLƏR
+${DIRS.map(([n,t,s]) => n + ' - ' + t + '. ' + s).join('\n')}
+Qeyd: yalnız İT məsləhəti, audit və ya təlim xidməti bu istiqamətlərə daxil deyil.
+
+XANALARIN İZAHI
+${Object.keys(MARK).map(k => '- ' + MARK[k] + ': ' + ASK[k]).join('\n')}
+
+${START}
+${Object.keys(MARK).map(k => '[[' + MARK[k] + ']]\n' + (k === 'istiqamet' ? d.istiqamet.join(', ') : d[k])).join('\n\n')}
+
+[[SON]]
+`;
+}
+const START = '=== CAVAB FORMASI ===';
+const plain = s => s.toUpperCase().replace(/[İIı]/g,'I').replace(/Ə/g,'E').replace(/Ü/g,'U').replace(/Ö/g,'O').replace(/Ş/g,'S').replace(/Ç/g,'C').replace(/Ğ/g,'G').replace(/[^A-Z]/g,'');
+/* AI işarənin adını bir az dəyişsə də tanınsın deyə qəbul edilən adlar */
+const ALIAS = {
+  istiqamet:['ISTIQAMET','ISTIQAMETLER','FEALIYYETISTIQAMETI','FEALIYYETISTIQAMETLERI','DIRECTION','DIRECTIONS'],
+  xidmetler:['XIDMETLER','XIDMET','XIDMETLERIM','XIDMETLERINTESVIRI','SERVICES'],
+  layiheler:['LAYIHELER','LAYIHE','SONLAYIHELER','PROJECTS'],
+  diller:['DILLER','PROQRAMLASDIRMADILLERI','PROQRAMLASDIRMADILLERIVEFRAMEWORKLER','DILLERVEFRAMEWORKLER','LANGUAGES'],
+  bazalar:['BAZALAR','VERILENLERBAZALARI','VERILENLERBAZASI','DATABASES'],
+  bulud:['BULUD','BULUDVEINFRASTRUKTUR','CLOUD'],
+  si:['SUNIINTELLEKT','SI','SUNIINTELLEKTALETLERI','AI','AITOOLS'],
+  diger:['DIGER','DIGERTEXNOLOGIYALAR','OTHER'],
+  olkeler:['OLKELER','HEDEFOLKELER','HEDEFBAZAR','HEDEFBAZAROLKELER','COUNTRIES'],
+  musteriler:['MUSTERILER','MUSTERIDAIRESI','MUSTERI','CUSTOMERS'],
+  sifarisciler:['SIFARISCILER','HAZIRKISIFARISCILER','CLIENTS']
+};
+const NAME = {}; for (const k in ALIAS) ALIAS[k].forEach(a => NAME[a] = k);
+const HOLE = /\[(?!\[)[^\]\n]{2,80}\]/;
+function dirNums(v) {
+  const out = new Set();
+  v.split(/[,;\n\/]|\s+və\s+/).forEach(x => { const m = x.match(/^[^0-9]{0,14}([1-6])(?![0-9])/); if (m) out.add(+m[1]); });
+  if (!out.size) DIRS.forEach(([n,t]) => { if (plain(v).includes(plain(t).slice(0,14))) out.add(n); });
+  return [...out].sort();
+}
+function parse(raw) {
+  let t = raw.replace(/\ufeff/g,'').replace(/\r\n?/g,'\n').replace(/[\u00a0\u202f]/g,' ').replace(/[\u200b-\u200f\u2060]/g,'')
+    .replace(/&#91;/g,'[').replace(/&#93;/g,']').replace(/[【［]/g,'[').replace(/[】］]/g,']').replace(/\\([\[\]_*#-])/g,'$1');
+  const segs = [];
+  const add = (name, val) => { const k = NAME[plain(name)]; if (k) segs.push([k, val]); return !!k; };
+  /* 1) JSON verilibsə */
+  try {
+    const j = JSON.parse(t.replace(/^[^{]*?```(?:json)?/,'').replace(/```[\s\S]*$/,'').trim());
+    for (const k in j) add(k, Array.isArray(j[k]) ? j[k].join('\n') : String(j[k] ?? ''));
+  } catch {}
+  /* 2) [[AD]] işarələri; 3) işarələr itibsə, təkbaşına sətirdəki başlıqlar */
+  if (!segs.length) {
+    const a = t.lastIndexOf('CAVAB FORMASI'); if (a >= 0 && /\[\[/.test(t.slice(a))) t = t.slice(a);
+    const fence = [...t.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map(x => x[1]).filter(x => (x.match(/\[\s*\[/g) || []).length > 2);
+    if (fence.length) t = fence.join('\n');
+    const strict = /\[\s*\[[^\]\n]{2,60}\]\s*\]/.test(t);
+    /* sətir keçidləri itsə də hər işarə öz sətrinə qaytarılır; [[SON]]-dan sonrakı söhbət atılır */
+    if (strict) t = t.split(/\[\s*\[\s*SON\s*\]\s*\]/i)[0].replace(/(?:(?:^|\n)[ \t#>*]*(?:\d{1,2}[.)]\s*)?)?\**\[\s*\[\s*([^\]\n]{2,60}?)\s*\]\s*\]\**:?/g, '\n[[$1]]\n');
+    let cur = null;
+    t.split('\n').forEach(line => {
+      const m = strict ? line.match(/^(.*?)\[\s*\[\s*([^\]\n]{2,60}?)\s*\]\s*\](.*)$/)
+        : line.match(/^([\s>#*_|\-•]*(?:\d{1,2}[.)]\s*)?)[\[*_`]*([A-Za-zƏəİıÖöÜüŞşÇçĞğ_ \-]{2,60}?)[\]*_`]*\s*(:.*|\|.*|[*_\]`]*\s*)$/);
+      if (strict && m && !NAME[plain(m[2])] && !plain(m[1])) cur = null; /* [[SON]]: ondan sonrakı söhbət atılır */
+      else if (m && NAME[plain(m[2])] && !(strict && plain(m[1]))) { cur = [NAME[plain(m[2])], m[3].replace(/^[\s*:_`\]|]+/,'')]; segs.push(cur); }
+      else if (cur) cur[1] += '\n' + line;
+    });
+  }
+  const out = {};
+  segs.forEach(([k, v]) => {
+    v = v.replace(/```\w*/g,'').replace(/\*\*|__|`/g,'').replace(/\s*\|\s*$/gm,'').replace(/^\s*\|?[\s:|-]{3,}$/gm,'')
+      .replace(/^\s*(#+|-{3,}|={3,}).*$/gm,'').replace(/\n{3,}/g,'\n\n').trim();
+    if (!v || /^[-–—.\s]+$/.test(v) || /^\(?\s*(boş|yoxdur|məlumat yoxdur|n\/a|none)\s*\)?\.?$/i.test(v)) return;
+    if (k === 'istiqamet') { v = dirNums(v); if (!v.length) return; }
+    else if ($(k).tagName === 'INPUT') v = v.split('\n').map(x => x.replace(/^\s*(?:[-•*–]|\d{1,2}[.)])\s+/,'').replace(/[.,;]\s*$/,'').trim()).filter(Boolean).join(', ');
+    else v = v.replace(/^\s*[*•]\s+/gm,'- ');
+    out[k] = v;
+  });
+  return out;
+}
+/* Word (.docx) faylından mətni çıxarır */
+async function docx(buf) {
+  const v = new DataView(buf), u = new Uint8Array(buf), dec = new TextDecoder();
+  let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  let p = v.getUint32(e + 16, true);
+  for (let n = v.getUint16(e + 10, true); n--;) {
+    const nl = v.getUint16(p + 28, true), name = dec.decode(u.subarray(p + 46, p + 46 + nl));
+    if (name === 'word/document.xml') {
+      const m = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), o = v.getUint32(p + 42, true);
+      const b = o + 30 + v.getUint16(o + 26, true) + v.getUint16(o + 28, true), raw = u.slice(b, b + size);
+      const xml = m ? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : dec.decode(raw);
+      const x = new DOMParser().parseFromString(xml, 'text/xml');
+      return [...x.getElementsByTagName('w:p')].map(q => [...q.getElementsByTagName('*')].map(c => c.nodeName === 'w:t' ? c.textContent : c.nodeName === 'w:br' ? '\n' : '').join('')).join('\n');
+    }
+    p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  throw 0;
+}
+const LABEL = { istiqamet:'İstiqamət', xidmetler:'Xidmətlər', layiheler:'Layihələr', diller:'Dillər və framework-lər', bazalar:'Verilənlər bazaları', bulud:'Bulud', si:'Süni intellekt alətləri', diger:'Digər texnologiyalar', olkeler:'Hədəf bazar', musteriler:'Müştəri dairəsi', sifarisciler:'Sifarişçilər' };
+function result(t, bad) { const r = $('res'); r.textContent = t; r.className = 'res' + (bad ? ' no' : ''); r.hidden = false; $('hm').setAttribute('aria-expanded', 'false'); setTimeout(() => r.scrollIntoView({ behavior: 'smooth', block: 'nearest' })); return r; }
+let prev = null;
+const unmark = b => { b.classList.remove('ai-f'); b.querySelectorAll('.aih').forEach(x => x.remove()); };
+function apply(t) {
+  const got = parse(t), keys = Object.keys(got);
+  if (!keys.length) return result(/\[\[\s*XIDMETLER/.test(t)
+    ? 'Forma tanındı, amma xanalar boşdur. AI alətindən doldurulmuş cavabı götürüb daxil edin.'
+    : 'Bu mətndə cavablar tanınmadı, heç nə dəyişdirilmədi. AI-a belə yazın: "Cavabı faylda verilən CAVAB FORMASI ilə, [[...]] işarələrini saxlayaraq yenidən yaz". Sonra yeni cavabı bura yapışdırın.', true);
+  prev = read(); fill(got); changed();
+  document.querySelectorAll('.bad').forEach(clearErr);
+  document.querySelectorAll('.ai-f').forEach(unmark);
+  keys.forEach(k => { const b = $('f-' + k), p = document.createElement('p'); b.classList.add('ai-f'); p.className = 'aih'; p.textContent = 'AI cavabından dolduruldu, yoxlayın'; b.append(p); });
+  $('paste').hidden = true; $('op').setAttribute('aria-expanded','false'); $('aitext').value = '';
+  const miss = Object.keys(MARK).filter(k => !keys.includes(k)), need = NEED.map(x => x[0]);
+  const r = result('');
+  const line = x => { const p = document.createElement('p'); p.textContent = x; r.append(p); };
+  line(keys.length + ' xana dolduruldu: ' + keys.map(k => LABEL[k]).join(', ') + '.');
+  const m1 = miss.filter(k => need.includes(k)), m2 = miss.filter(k => !need.includes(k));
+  if (m1.length) line('Vacibdir, amma cavabda yoxdur: ' + m1.map(k => LABEL[k]).join(', ') + '.');
+  if (m2.length) line('Cavabda olmayan digər xanalara toxunulmadı: ' + m2.map(k => LABEL[k]).join(', ') + '.');
+  if (Object.values(got).some(v => typeof v === 'string' && HOLE.test(v))) line('Bəzi cavablarda [mötərizədə] boş yerlər qalıb, onları real məlumatla əvəz edin.');
+  line('Göndərməzdən əvvəl hər cavabı oxuyun.');
+  const u = document.createElement('button'); u.type = 'button'; u.className = 'chip'; u.textContent = 'Geri qaytar';
+  u.onclick = () => { fill(prev); changed(); document.querySelectorAll('.ai-f').forEach(unmark); result('Əvvəlki cavablar qaytarıldı.'); };
+  r.append(u);
+}
+async function copy(txt, msg) {
+  try { await navigator.clipboard.writeText(txt); result(msg); }
+  catch { $('paste').hidden = false; $('op').setAttribute('aria-expanded','true'); $('aitext').value = txt; $('aitext').focus(); $('aitext').select(); result('Mətn aşağıdakı xanadadır. Hamısını seçib özünüz kopyalayın.'); }
+}
+$('dl').onclick = () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + exportText()], { type: 'text/plain;charset=utf-8' }));
+  a.download = 'Texnopark_forma.txt'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  result('Fayl yükləndi. İndi 2-ci addıma keçin: mesajı kopyalayıb faylla birlikdə AI alətinizə göndərin. Fayl görünmürsə, "mətni kopyala" seçin.');
+};
+$('ms').onclick = () => copy(AI_MESAJ, 'Mesaj kopyalandı. Onu faylla birlikdə AI alətinizə göndərin, sonra 3-cü addıma qayıdın.');
+function showMsg() {
+  if ($('hm').getAttribute('aria-expanded') === 'true') { $('res').hidden = true; return $('hm').setAttribute('aria-expanded', 'false'); }
+  const r = result('Faylla birlikdə AI alətinizə bu mesajı göndərin:');
+  const q = document.createElement('p'); q.className = 'q'; q.textContent = AI_MESAJ;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = 'Mesajı kopyala'; b.onclick = () => $('ms').click();
+  r.append(q, b); $('hm').setAttribute('aria-expanded', 'true');
+}
+$('hm').onclick = $('mv').onclick = showMsg;
+$('cp').onclick = () => copy(exportText(), 'Mətn təlimatla birlikdə kopyalandı. Onu AI alətinizə yapışdırıb göndərin, əlavə mesaj lazım deyil. Sonra 3-cü addıma keçin.');
+$('op').onclick = () => { const h = $('paste').hidden = !$('paste').hidden; $('op').setAttribute('aria-expanded', !h); if (!h) $('aitext').focus(); };
+$('apply').onclick = () => apply($('aitext').value);
+$('pick').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const no = 'Bu fayl oxunmur. AI-ın cavabını kopyalayıb "Cavabı yapışdır" düyməsi ilə daxil edin.';
+  if (!/\.(txt|md|json|docx)$/i.test(f.name) || f.size > 3e6) return result(no, true);
+  try { apply(/\.docx$/i.test(f.name) ? await docx(await f.arrayBuffer()) : await f.text()); } catch { result(no, true); }
+};
+
+/* --- yoxlama və göndərmə --- */
+function clearErr(b) { b.classList.remove('bad'); b.querySelectorAll('.err').forEach(x => x.remove()); }
+function markErr(id, t) { const b = $('f-' + id); clearErr(b); b.classList.add('bad'); const p = document.createElement('p'); p.className = 'err'; p.textContent = t; b.append(p); return b; }
+$('send').onclick = async () => {
+  const d = read(), errs = NEED.filter(x => !x[2](d)).map(x => [x[0], x[3]]);
+  TEXT.forEach(k => { if (HOLE.test(d[k]) && !errs.some(e => e[0] === k)) errs.push([k, 'Mötərizədə doldurulmamış yer qalıb. Real məlumatla əvəz edin və ya silin.']); });
+  if (errs.length) {
+    const els = errs.map(([k,t]) => markErr(k,t)).sort((a,b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+    els[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    (els[0].querySelector('input,textarea') || els[0]).focus({ preventScroll: true });
+    return say('qırmızı ilə işarələnən yerləri tamamlayın');
+  }
+  clearTimeout(timer);
+  $('send').disabled = true; say('göndərilir…');
+  try {
+    const r = await call('submit', d);
+    if (!r.ok) throw 0;
+    last = JSON.stringify(d); sent = true; if (!DEMO) local.del();
+    show('Təşəkkür edirik, cavablarınız çatdı', 'Fəaliyyət planınızı hazırlayıb sizinlə əlaqə saxlayacağıq. Planı göndərməzdən əvvəl oxuyub təsdiqləyəcəksiniz.', 'Cavablarıma bax', open);
+  } catch { say('göndərilmədi, internetə qoşulub yenidən cəhd edin'); }
+  $('send').disabled = false;
+};
+function show(t, p, b, fn) {
+  $('app').hidden = $('bar').hidden = true; $('msg').hidden = false;
+  $('mt').textContent = t; $('mp').textContent = p; $('mb').hidden = !b; $('mb').textContent = b || ''; $('mb').onclick = fn;
+  scrollTo(0, 0);
+}
+function open() { $('msg').hidden = true; $('app').hidden = $('bar').hidden = false; paint(); say(sent ? 'göndərilib, dəyişsəniz yenidən göndərin' : ''); }
+
+async function start() {
+  $('demo').hidden = !DEMO;
+  if (!DEMO && !token) return show('Şəxsi linkiniz lazımdır', 'Bu forma hər kəsə göndərilən ayrıca linklə açılır. Linki tapmırsınızsa, WhatsApp ilə bizə yazın: +994 50 228 00 36.');
+  let r;
+  try { r = await call('load'); } catch { return show('Forma açılmadı', 'İnternet bağlantınızı yoxlayıb yenidən cəhd edin.', 'Yenidən cəhd et', () => { show('Formanız açılır…',''); start(); }); }
+  if (!r.ok) return show('Bu link işləmir', r.xeta === 'bagli' ? 'Formanız artıq qəbul edilib və bağlanıb. Dəyişiklik lazımdırsa, bizə yazın: +994 50 228 00 36.' : 'Linki tam kopyaladığınızı yoxlayın və ya bizə yazın: +994 50 228 00 36.');
+  $('ad').textContent = r.ad; $('voen').textContent = r.voen;
+  fill({ email: r.email || '', ...(r.cavab || {}) });
+  last = JSON.stringify(read()); mailOld = mailSaved = $('email').value.trim();
+  const l = local.get(); if (l) { fill(l); if (JSON.stringify(read()) !== last) timer = setTimeout(save, 6000); }
+  mail();
+  sent = r.status === 'Göndərilib';
+  open();
+}
+start();
+}
+</script>
+</body>
+</html>
