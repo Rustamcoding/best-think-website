@@ -28,6 +28,20 @@ a{color:var(--blue)}
 .top h1{font-size:clamp(27px,4.6vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:26px 0 12px;text-wrap:balance}
 .top p{color:#d3deee;font-size:17px;text-wrap:pretty}
 
+.had{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 16px;border-radius:12px;background:#103a35;border:1px solid #2c8a63}
+.had svg{flex:none;width:24px;height:24px;margin-top:1px}.had circle{fill:#7ee2ae}.had path{fill:none;stroke:#062a1a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.top .had p{color:#e4f7ed;font-size:16px;line-height:26px}.had b{color:#fff}
+
+.mine{align-items:center;justify-content:space-between;flex-wrap:wrap}.mine p{flex:1 1 300px}
+.mine button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:var(--navy);font-weight:700}
+.reg{position:relative;max-width:760px;margin:-56px auto 40px;background:#fff;border-radius:18px;padding:26px;box-shadow:0 10px 30px #0c1d361f}
+
+.rg{display:grid;grid-template-columns:1.15fr 1fr 1.25fr;gap:16px;margin-bottom:18px}
+.rg label{display:block;font-weight:650;line-height:24px;margin-bottom:4px}.rg input{height:48px;padding-block:0;display:block}
+.reg .btn{min-width:180px;height:50px}#y-err{margin:0 0 12px;font-size:15px}
+.cont{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--tint);border-radius:12px;padding:12px 16px;margin-bottom:20px}
+@media(max-width:680px){.reg{padding:20px 16px}.rg{grid-template-columns:minmax(0,1fr)}.reg .btn{width:100%}}
+
 .me{background:#fff;border-radius:18px;margin-top:-56px;padding:20px 22px;display:grid;grid-template-columns:1fr .75fr 1.6fr;gap:16px;box-shadow:0 10px 30px #0c1d361f}
 .me span,.me label{display:block;font-size:14px;line-height:20px;color:var(--mute);margin-bottom:4px}
 /* Qayda: üç xananın yuxarı və aşağı xətləri həmişə eyni səviyyədədir (hamısı 48px) */
@@ -57,10 +71,10 @@ h2{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 h2 .req{vertical-align:3px}
 .leg{color:var(--mute);font-size:15px;margin:0 0 12px 4px}.leg .req{margin:0 4px 0 0}
 .opt{color:var(--mute);font-weight:400;font-size:14px}
-input[type=text],input[type=email],textarea{width:100%;border:1.5px solid #b9c6d8;border-radius:12px;background:#fff;padding:12px 14px;min-height:48px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;border:1.5px solid #b9c6d8;border-radius:12px;background:#fff;padding:12px 14px;min-height:48px}
 textarea{min-height:120px;resize:vertical;display:block}
 input:focus,textarea:focus{border-color:var(--blue);outline:3px solid #cfe0ff}
-.bad input[type=text],.bad input[type=email],.bad textarea{border-color:var(--red)}
+.bad input[type=text],.bad input[type=email],.bad input[type=tel],.bad textarea{border-color:var(--red)}
 .err{color:var(--red);font-size:14px;margin-top:6px}
 details{margin:6px 0 8px;font-size:15px}
 summary{cursor:pointer;color:var(--blue);font-weight:600;padding:6px 0;width:fit-content}
@@ -206,6 +220,8 @@ body{padding-bottom:136px}.bar{padding-top:8px}.bar .w{flex-wrap:wrap;row-gap:6p
   <img src="assets/brand/bestthink-ufuqi-tund-fon.svg" alt="Best Think Konsaltinq">
   <h1>Texnopark üçün fəaliyyət planınızı birlikdə hazırlayaq</h1>
   <p>Zəhmət olmasa aşağıdakı suallara qısa cavab qeyd edin, daha sonra cavablar əsasında fəaliyyət planı hazırlanacaq. Bütün qeydlər avtomatik yadda saxlanılır, istədiyiniz vaxt bu linkə qayıdıb davam edə bilərsiniz.</p>
+  <div class="had" id="had" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.4 3.4L17 9"/></svg><p><b>Daha əvvəl göndərdiyiniz cavablar qeydə alınıb.</b> Onları yoxlayın, boş qalan bölmələri tamamlayıb göndərin.</p></div>
+  <div class="had mine" id="mine" hidden><p><b>Bu, sizin şəxsi formanızdır.</b> Sonra davam etmək üçün linki özünüzə saxlayın.</p><button type="button" id="mineb">Linki kopyala</button></div>
 </div></header>
 
 <main class="w" id="app" hidden>
@@ -329,7 +345,20 @@ body{padding-bottom:136px}.bar{padding-top:8px}.bar .w{flex-wrap:wrap;row-gap:6p
   </div>
 </main>
 
-<div class="w"><section class="msg" id="msg"><h2 id="mt">Formanız açılır…</h2><p id="mp">Bir neçə saniyə çəkə bilər.</p><button class="btn" id="mb" hidden></button></section></div>
+<div class="w"><form class="reg" id="reg" novalidate hidden>
+  <div class="cont" id="cont" hidden><p>Bu cihazda açdığınız forma var.</p><button type="button" class="btn" id="contb">Formama davam et</button></div>
+  <h2>Məlumatlarınızı yazın, sizə şəxsi forma açılacaq</h2>
+  <p class="sub">Formanızı yalnız siz və Best Think görür. Hər kəsin forması ayrıdır.</p>
+  <div class="rg">
+    <div id="f-y-ad"><label for="y-ad">Ad, soyad <span class="req" role="img" aria-label="vacib">!</span></label><input type="text" id="y-ad" autocomplete="name"></div>
+    <div id="f-y-mobil"><label for="y-mobil">Mobil nömrə <span class="req" role="img" aria-label="vacib">!</span></label><input type="tel" id="y-mobil" autocomplete="tel" inputmode="tel" placeholder="050 123 45 67"></div>
+    <div id="f-y-email"><label for="y-email">E-poçt <span class="req" role="img" aria-label="vacib">!</span></label><input type="email" id="y-email" autocomplete="email" inputmode="email" placeholder="ad@numune.com"></div>
+  </div>
+  <div class="vh" aria-hidden="true"><label>Sayt<input type="text" id="y-sayt" tabindex="-1" autocomplete="off"></label></div>
+  <p class="err" id="y-err" role="alert" hidden></p>
+  <button type="submit" class="btn" id="y-go">Formanı aç</button>
+</form>
+<section class="msg" id="msg"><h2 id="mt">Formanız açılır…</h2><p id="mp">Bir neçə saniyə çəkə bilər.</p><button class="btn" id="mb" hidden></button></section></div>
 
 <dialog id="dlg" aria-labelledby="dlgt">
   <h2 id="dlgt">Bütün məlumatlar silinəcək. Əminsinizmi?</h2>
@@ -792,13 +821,50 @@ function show(t, p, b, fn) {
 }
 function open(edited) { $('msg').hidden = true; $('app').hidden = $('bar').hidden = false; paint(); say(edited === true ? 'dəyişiklik göndərilməyib, yenidən göndərin' : sent ? 'göndərilib, dəyişsəniz yenidən göndərin' : ''); }
 
+/* --- ümumi link (#yeni): hər şəxsə ayrıca forma açılır --- */
+const MEN = 'bt-frilanser-men';
+const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const go = k => { location.hash = 'k=' + k; }; /* hashchange səhifəni yeniləyir */
+function yeni() {
+  $('msg').hidden = true; $('reg').hidden = false;
+  const men = ls.get(MEN); if (men) { $('cont').hidden = false; $('contb').onclick = () => go(men); }
+  $('reg').addEventListener('input', e => { const b = e.target.closest('.bad'); if (b) clearErr(b); });
+  $('reg').onsubmit = async e => {
+    e.preventDefault(); $('y-err').hidden = true;
+    const d = {}; ['ad','mobil','email','sayt'].forEach(k => d[k] = $('y-' + k).value.trim());
+    const bad = [
+      ['y-ad', d.ad.length >= 5 && /\S\s+\S/.test(d.ad), 'Adınızı və soyadınızı yazın.'],
+      ['y-mobil', d.mobil.replace(/\D/g, '').length >= 9, 'Mobil nömrənizi tam yazın.'],
+      ['y-email', mailOk(d.email), 'Düzgün e-poçt ünvanı yazın.']].filter(x => !x[1]);
+    ['y-ad','y-mobil','y-email'].forEach(k => clearErr($('f-' + k)));
+    if (bad.length) { bad.forEach(x => markErr(x[0], x[2])); return $(bad[0][0]).focus(); }
+    $('y-go').disabled = true; $('y-go').textContent = 'Açılır…';
+    let r; try { r = await call('register', d); } catch { r = {}; }
+    if (r.ok && r.token) { ls.set(MEN, r.token); ls.set('bt-frilanser-' + r.token + '-mine', '1'); return go(r.token); }
+    $('y-go').disabled = false; $('y-go').textContent = 'Formanı aç';
+    $('y-err').textContent = r.xeta === 'melumat' ? 'Məlumatları yoxlayıb yenidən cəhd edin.' : 'Forma açılmadı. Bir azdan yenidən cəhd edin və ya WhatsApp ilə bizə yazın: +994 50 228 00 36.';
+    $('y-err').hidden = false;
+  };
+}
+$('mineb').onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); $('mineb').textContent = 'Kopyalandı'; }
+  catch { prompt('Linki kopyalayın:', location.href); }
+  setTimeout(() => $('mineb').textContent = 'Linki kopyala', 2500);
+};
+addEventListener('hashchange', () => location.reload());
+
 async function start() {
   $('demo').hidden = !DEMO;
+  if (hash === 'yeni') return yeni();
   if (!DEMO && !token) return show('Şəxsi linkiniz lazımdır', 'Bu forma hər kəsə göndərilən ayrıca linklə açılır. Linki tapmırsınızsa, WhatsApp ilə bizə yazın: +994 50 228 00 36.');
   let r;
   try { r = await call('load'); } catch { return show('Forma açılmadı', 'İnternet bağlantınızı yoxlayıb yenidən cəhd edin.', 'Yenidən cəhd et', () => { show('Formanız açılır…',''); start(); }); }
   if (!r.ok) return show('Bu link işləmir', r.xeta === 'bagli' ? 'Formanız artıq qəbul edilib və bağlanıb. Dəyişiklik lazımdırsa, bizə yazın: +994 50 228 00 36.' : 'Linki tam kopyaladığınızı yoxlayın və ya bizə yazın: +994 50 228 00 36.');
-  $('ad').textContent = r.ad; $('voen').textContent = r.voen;
+  /* cavabları əvvəl WhatsApp ilə göndərənlər: qeyd bu cihazda sonrakı açılışlarda da qalır */
+  let had = r.status === 'Əvvəlki cavablar';
+  try { had ? localStorage.setItem(KEY + '-had', '1') : had = !!localStorage.getItem(KEY + '-had'); } catch {}
+  $('had').hidden = !had; $('mine').hidden = DEMO || !ls.get(KEY + '-mine');
+  $('ad').textContent = r.ad; $('voen').textContent = r.voen || '—';
   fill({ email: r.email || '', ...(r.cavab || {}) });
   last = JSON.stringify(read()); mailOld = mailSaved = $('email').value.trim();
   const l = local.get(); if (l) { fill(l); if (JSON.stringify(read()) !== last) { sv('wait'); timer = setTimeout(save, 1500); } }
