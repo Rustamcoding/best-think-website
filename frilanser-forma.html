@@ -18,6 +18,7 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--blue)}
 [hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 :focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
 .w{max-width:1120px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -101,12 +102,18 @@ input[type=radio]:checked{border:7px solid var(--blue)}
 aside{position:sticky;top:20px}
 aside section{padding:20px}
 aside h2{font-size:18px}
-.ready{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
-.ready li{padding:7px 0 7px 30px;position:relative;color:var(--mute)}
-.ready li::before{content:"";position:absolute;left:0;top:7.5px;width:18px;height:18px;border-radius:50%;border:2px solid #a9b7ca}
-.ready li.ok{color:var(--ink)}
-.ready li.ok::before{background:var(--green);border-color:var(--green)}
-.ready li.ok::after{content:"";position:absolute;left:7.5px;top:12px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.go{color:var(--mute);font-size:14px;line-height:1.4;margin-top:4px}
+.ready{list-style:none;margin:8px -10px -8px;padding:0;font-size:15px}
+.ready button{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:5px 10px;border:0;border-radius:10px;background:none;text-align:left;color:var(--blue)}
+.ready button span{flex:1;text-decoration:underline;text-decoration-color:#a9c4f2;text-underline-offset:4px}
+.ready button:hover{background:var(--tint)}.ready button:hover span{text-decoration-color:currentColor}
+.ready svg{flex:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ready .o{width:22px;height:22px;stroke:#fff;stroke-width:2.4}.ready .o circle{fill:none;stroke:#a9b7ca;stroke-width:2.2}.ready .o path{opacity:0}
+.ready .ok .o circle{fill:var(--green);stroke:var(--green)}.ready .ok .o path{opacity:1}
+.ready .c{width:16px;height:16px;stroke:#8fb0ea;stroke-width:2.2;transition:transform .15s}.ready button:hover .c{stroke:var(--blue);transform:translateX(3px)}
+.here{animation:here 1.8s ease-out;border-radius:14px}
+@keyframes here{0%,55%{outline:3px solid var(--blue);outline-offset:10px}100%{outline:3px solid transparent;outline-offset:10px}}
+@media(max-height:660px){.ready button{min-height:30px;padding-block:1px}aside section{padding:14px 20px;margin-bottom:12px}aside .svbox{padding-block:9px}}
 .look{background:var(--tint);border-color:#bcd2f7}
 .crit{margin:14px 0 0;padding:0;list-style:none;font-size:15px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .crit li{padding:12px 14px;background:#fff;border-radius:12px}
@@ -150,18 +157,33 @@ aside h2{font-size:18px}
 .bar .w{display:flex;align-items:center;gap:18px}
 .prog{flex:1}
 .prog div{height:8px;border-radius:9px;background:#dfe6f0;overflow:hidden}
-.sv i{font-style:normal}.sv u{display:none;text-decoration:none}
 .prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
 .prog span{font-size:14px;color:var(--mute);display:block;margin-bottom:5px}
-.sv{display:grid;grid-template-columns:24px auto;column-gap:10px;align-items:center;min-width:262px;color:var(--mute)}
+.sv{display:grid;grid-template-columns:24px auto;column-gap:10px;align-items:center;color:var(--mute)}
 .sv svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .sv circle{fill:var(--green);stroke:none}
-.sv b{display:block;font-size:15px;line-height:20px;color:var(--green)}
-.sv small{display:block;font-size:13px;line-height:18px;font-variant-numeric:tabular-nums}
+.sv b{display:block;font-size:16px;line-height:20px;color:var(--green)}
+.sv small{display:block;font-size:14px;line-height:19px;font-variant-numeric:tabular-nums}
 .sv.wait b{color:var(--mute)}.sv.wait circle{fill:none;stroke:#a9b7ca;stroke-width:2.6;stroke-dasharray:44 25;transform-origin:center;animation:don 1s linear infinite}.sv.wait path,.sv.off path,.sv .x{display:none}.sv.off .x{display:inline}
 .sv.off b{color:var(--amber)}.sv.off circle{fill:#d99a00}
+aside .svbox{padding:14px 20px}
+@media(min-width:901px){.bar .sv{display:none}}
 @keyframes don{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){.sv.wait circle{animation:none}}
+aside .rst{margin:-8px 0 0 11px}aside .rst button{gap:12px}.low{text-align:center;margin:4px 0 24px}
+@media(min-width:901px){.low{display:none}}
+.rst button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--red);font-size:15px;font-weight:600}
+.rst button:hover{background:var(--red-t)}
+.rst svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:0;border-radius:18px;padding:26px;width:min(500px,calc(100vw - 28px));color:var(--ink);background:#fff;box-shadow:0 24px 60px #0c1d3659}
+dialog::backdrop{background:#0c1d3699}
+dialog h2{font-size:22px;text-wrap:balance}
+dialog div{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:20px}
+dialog .btn{height:50px;padding:0 10px}
+.del{background:var(--red)}.del:hover{background:#8f1d17}
+.cls{background:#fff;color:var(--navy);border:2px solid var(--navy)}.cls:hover{background:var(--pale)}
+.cls:focus{outline:3px solid #7fb0ff;outline-offset:2px}
+@media(max-width:480px){dialog{padding:22px 18px}dialog div{grid-template-columns:1fr}}
 .msg{max-width:640px;margin:40px auto;text-align:center;padding:36px 28px}
 .msg h2{font-size:26px;margin-bottom:10px}
 .msg p{color:var(--mute);margin-bottom:18px}
@@ -171,11 +193,11 @@ aside h2{font-size:18px}
 @media(max-width:660px){.me{grid-template-columns:1.3fr 1fr;gap:12px 10px;padding:16px}.me div:last-child:not(.mail){grid-column:1/-1}}
 @media(max-width:360px){.me{grid-template-columns:1.1fr 1fr}.me b{font-size:14.5px;padding-inline:9px 4px}.me .mail input{font-size:16px;font-weight:600}}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}aside{display:none}}
+@media(max-width:480px){.add button{width:48px;padding:0}.add button span{display:none}.add button::before{content:"+";font-size:26px;font-weight:500;line-height:1}.add input::placeholder{font-size:15px}.add input{padding-inline:12px 6px;text-overflow:ellipsis}}
 @media(max-width:640px){.dirs,.crit{grid-template-columns:minmax(0,1fr)}section{padding:20px 16px}.w{padding:0 14px}.bar .w{gap:12px}.prog span{font-size:13px}
 body{padding-bottom:136px}.bar{padding-top:8px}.bar .w{flex-wrap:wrap;row-gap:6px}
 .sv{order:-1;width:100%;min-width:0;grid-template-columns:18px 1fr;column-gap:7px}.sv svg{width:18px;height:18px}
 .sv div{display:flex;gap:6px;align-items:baseline;white-space:nowrap}.sv b{font-size:14px}}
-@media(max-width:380px){.sv i{display:none}.sv u{display:inline}}
 </style>
 </head>
 <body>
@@ -258,7 +280,7 @@ body{padding-bottom:136px}.bar{padding-top:8px}.bar .w{flex-wrap:wrap;row-gap:6p
 
     <section>
       <h2>3. Texnologiyalar</h2>
-      <p class="sub">Siyahıdan seçin. Siyahıda olmayanı yazıb “Əlavə et” basın. Yalnız həqiqətən istifadə etdiklərinizi göstərin.</p>
+      <p class="sub">Siyahıdan seçin, siyahıda yoxdursa, özünüz əlavə edin. Yalnız həqiqətən istifadə etdiklərinizi göstərin.</p>
       <div id="tech"></div>
     </section>
 
@@ -296,19 +318,27 @@ body{padding-bottom:136px}.bar{padding-top:8px}.bar .w{flex-wrap:wrap;row-gap:6p
       </div>
     </section>
 
+    <p class="rst low"><button type="button" data-rst><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5"/></svg>Məlumatları sıfırla</button></p>
   </form>
 
   <aside>
-    <section><h2>Planınızın hazırlığı</h2><ul class="ready" id="ready"></ul></section>
+    <section><h2>Planınızın hazırlığı</h2><p class="go">Bölməyə keçmək üçün adına basın</p><ul class="ready" id="ready"></ul></section>
+    <section class="svbox" hidden><div class="sv" hidden></div></section>
+    <p class="rst"><button type="button" data-rst><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5"/></svg>Məlumatları sıfırla</button></p>
   </aside>
   </div>
 </main>
 
 <div class="w"><section class="msg" id="msg"><h2 id="mt">Formanız açılır…</h2><p id="mp">Bir neçə saniyə çəkə bilər.</p><button class="btn" id="mb" hidden></button></section></div>
 
+<dialog id="dlg" aria-labelledby="dlgt">
+  <h2 id="dlgt">Bütün məlumatlar silinəcək. Əminsinizmi?</h2>
+  <div><button type="button" class="btn del" id="del">Bütün məlumatlar silinsin</button><button type="button" class="btn cls" id="cls" autofocus>Pəncərəni bağla</button></div>
+</dialog>
+
 <div class="bar" id="bar" hidden><div class="w">
   <div class="prog"><span id="st" role="status"></span><div><i id="pi"></i></div></div>
-  <div class="sv" id="sv" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.4 3.4L17 9"/><path class="x" d="M12 6.5v6.5M12 17v.1"/></svg><div><b id="svt" role="status"></b><small id="svs"></small></div></div>
+  <div class="sv" hidden></div>
   <button type="button" class="btn" id="send" disabled>Göndər</button>
 </div></div>
 
@@ -359,8 +389,19 @@ const NEED = [
 
 /* --- xanaların qurulması --- */
 $('dirs').innerHTML = DIRS.map(([n,t,s]) => `<label class="dir"><input type="checkbox" id="d${n}" value="${n}"><b>${n}. ${t}</b><small>${s}</small></label>`).join('');
-for (const g in TAGS) $(g).innerHTML = TAGS[g].map(([id,t,r,tags]) => `<div class="f" id="f-${id}"><label for="${id}-n">${t} ${r?`<span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span>`:'<span class="opt">istəyə görə</span>'}</label><div class="chips" role="group" aria-label="${t}">${tags.map(x=>`<button type="button" class="chip" data-f="${id}" data-v="${x}" aria-pressed="false">${x}</button>`).join('')}</div><input type="hidden" id="${id}"><div class="add"><input type="text" id="${id}-n" data-n="${id}" autocomplete="off" enterkeyhint="done" placeholder="${tags.length?'Siyahıda yoxdursa, yazın':'Texnologiyanı yazın'}"><button type="button" data-a="${id}">Əlavə et</button></div></div>`).join('');
+for (const g in TAGS) $(g).innerHTML = TAGS[g].map(([id,t,r,tags]) => `<div class="f" id="f-${id}"><label for="${id}-n">${t} ${r?`<span class="req" role="img" aria-label="vacib" title="Vacib sual">!</span>`:'<span class="opt">istəyə görə</span>'}</label><div class="chips" role="group" aria-label="${t}">${tags.map(x=>`<button type="button" class="chip" data-f="${id}" data-v="${x}" aria-pressed="false">${x}</button>`).join('')}</div><input type="hidden" id="${id}"><div class="add"><input type="text" id="${id}-n" data-n="${id}" autocomplete="off" enterkeyhint="done" placeholder="${tags.length?'Siyahıda yoxdursa, əlavə edin':'Texnologiyanı yazın'}"><button type="button" data-a="${id}" aria-label="Əlavə et"><span>Əlavə et</span></button></div></div>`).join('');
 $('mygov').innerHTML = [['beli','Bəli'],['xeyr','Xeyr'],['bilmirem','Bilmirəm']].map(([v,t]) => `<button type="button" class="chip" data-g="${v}" aria-pressed="false">${t}</button>`).join('');
+
+$('ready').innerHTML = NEED.map(([id,t]) => `<li id="r-${id}"><button type="button" data-to="${id}" title="Bu bölməyə keç"><svg class="o" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.5l3.4 3.4L17 9"/></svg><span>${t}</span><i class="vh"></i><svg class="c" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></li>`).join('');
+$('ready').addEventListener('click', e => {
+  const b = e.target.closest('[data-to]'); if (!b) return;
+  const x = $('f-' + b.dataset.to), q = x.getBoundingClientRect(), free = innerHeight - $('bar').offsetHeight;
+  /* bölmə ekranın ortasına gəlir; ekrana sığmırsa, başından görünür */
+  scrollTo({ top: scrollY + q.top - Math.max(24, (free - q.height) / 2), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  document.querySelectorAll('.here').forEach(y => y.classList.remove('here')); void x.offsetWidth; x.classList.add('here');
+  setTimeout(() => x.classList.remove('here'), 1900);
+  (x.querySelector('textarea,input:not([type=hidden])') || x).focus({ preventScroll: true });
+});
 
 const split = s => s.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
 const low = s => s.toLowerCase().replace(/i\u0307|ı/g, 'i');
@@ -415,7 +456,7 @@ function paint() {
   $('mqnote').hidden = !['emek','her_ikisi'].includes(d.muqavile);
   $('send').disabled = !d.tesdiq || sending; $('tq').hidden = d.tesdiq;
   let ok = 0;
-  $('ready').innerHTML = NEED.map(([,t,fn]) => { const y = fn(d); ok += y; return `<li class="${y?'ok':''}">${t}</li>`; }).join('');
+  NEED.forEach(([id,,fn]) => { const y = fn(d); ok += y; $('r-' + id).className = y ? 'ok' : ''; $('r-' + id).querySelector('i').textContent = y ? ' (hazırdır)' : ''; });
   $('pi').style.width = ok / NEED.length * 100 + '%';
   $('pi').dataset.n = ok;
   return ok;
@@ -443,20 +484,23 @@ const local = {
 };
 const say = t => $('st').textContent = $('pi').dataset.n + ' / ' + NEED.length + ' vacib bölmə hazırdır' + (t ? ' · ' + t : '');
 
-/* Aşağı zolaqdakı "yadda saxlanıldı" nişanı. Yaşıl yalnız server "qəbul etdim" deyəndən sonra yanır. */
+/* "Saved" nişanı: sağ sütunda, dar ekranda aşağı zolaqda. Yaşıl yalnız server "qəbul etdim" deyəndən sonra yanır. */
 let savedAt = 0, svState = '';
-function ago() {
+const SV = [...document.querySelectorAll('.sv')], put = (e, x) => { if (e.textContent !== x) e.textContent = x; };
+SV.forEach(e => e.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.4 3.4L17 9"/><path class="x" d="M12 6.5v6.5M12 17v.1"/></svg><div><b role="status"></b><small></small></div>');
+function ago() { /* saniyələr 5-5 artır */
   const s = Math.floor((Date.now() - savedAt) / 1000);
-  return s < 1 ? 'indicə' : s < 60 ? s + ' saniyə əvvəl' : s < 3600 ? Math.floor(s / 60) + ' dəqiqə əvvəl' : Math.floor(s / 3600) + ' saat əvvəl';
+  return s < 5 ? 'indicə' : s < 60 ? s - s % 5 + ' saniyə əvvəl' : s < 3600 ? Math.floor(s / 60) + ' dəqiqə əvvəl' : Math.floor(s / 3600) + ' saat əvvəl';
 }
 function sv(state) {
-  if (state !== svState) {
-    svState = state; $('sv').hidden = !state; $('sv').className = 'sv ' + state;
-    $('svt').innerHTML = { ok: '<i>Dəyişikliklər yadda</i><u>Yadda</u> saxlanıldı', wait: 'Yadda saxlanılır…', off: 'Hələ saxlanılmadı' }[state] || '';
-  }
-  $('svs').textContent = { ok: savedAt ? ago() : 'əvvəlki cavablarınız', wait: 'bir neçə saniyə', off: 'yenidən cəhd edilir' }[state] || '';
+  svState = state; document.querySelector('.svbox').hidden = !state;
+  SV.forEach(e => {
+    e.hidden = !state; e.className = 'sv ' + state;
+    put(e.querySelector('b'), { ok: 'Saved', wait: 'Saving…', off: 'Not saved' }[state] || '');
+    put(e.querySelector('small'), { ok: savedAt ? ago() : 'əvvəlki cavablarınız', wait: 'yadda saxlanılır', off: 'yenidən cəhd edilir' }[state] || '');
+  });
 }
-setInterval(() => { if (svState === 'ok' && savedAt) $('svs').textContent = ago(); }, 1000);
+setInterval(() => { if (svState === 'ok' && savedAt) SV.forEach(e => put(e.querySelector('small'), ago())); }, 1000);
 
 async function call(action, data) {
   if (DEMO) {
@@ -703,6 +747,20 @@ $('file').onchange = async e => {
   const no = 'Bu fayl oxunmur. AI-ın cavabını kopyalayıb "Cavabı yapışdır" düyməsi ilə daxil edin.';
   if (!/\.(txt|md|json|docx)$/i.test(f.name) || f.size > 3e6) return result(no, true);
   try { apply(/\.docx$/i.test(f.name) ? await docx(await f.arrayBuffer()) : await f.text()); } catch { result(no, true); }
+};
+
+/* --- sıfırlama: standart düymə "Pəncərəni bağla"dır, Enter səhvən heç nə silmir --- */
+document.querySelectorAll('[data-rst]').forEach(b => b.onclick = () => { $('dlg').showModal(); $('cls').focus(); });
+$('cls').onclick = () => $('dlg').close();
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
+$('del').onclick = () => {
+  $('dlg').close();
+  const d = { istiqamet: [], muqavile: '', mygov: '', emekdasliq: false, tesdiq: false };
+  TEXT.forEach(k => { if (k !== 'email') d[k] = ''; });
+  prev = null; fill(d); $('aitext').value = ''; $('res').hidden = $('paste').hidden = true;
+  $('op').setAttribute('aria-expanded', 'false'); $('hm').setAttribute('aria-expanded', 'false');
+  document.querySelectorAll('.bad').forEach(clearErr); document.querySelectorAll('.ai-f').forEach(unmark);
+  changed(); clearTimeout(timer); save(); scrollTo(0, 0);
 };
 
 /* --- yoxlama və göndərmə --- */
