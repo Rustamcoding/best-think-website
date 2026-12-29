@@ -2823,6 +2823,38 @@ const salaryCalculationMode =
 const salaryTaxSector =
     document.getElementById('salary-sector');
 
+const salaryYear =
+    document.getElementById('salary-year');
+
+/* Hesablama ili ziyarətçinin tarixinə görə seçilir (2026–2028). */
+function defaultTaxYear() {
+    return Math.min(2028, Math.max(2026, new Date().getFullYear()));
+}
+
+if (salaryYear) {
+    salaryYear.value = String(defaultTaxYear());
+}
+
+/* "… ilin qanunvericiliyi" nişanı da cari ili göstərir. */
+(function updateCalculatorLawBadge() {
+    const badge = document.querySelector('.calculator-trust-indicator-law');
+
+    if (!badge) {
+        return;
+    }
+
+    const year = defaultTaxYear();
+    const text = `${year}-${year === 2026 ? 'cı' : 'ci'} ilin qanunvericiliyinə uyğun`;
+    const number = badge.querySelector('strong');
+
+    badge.setAttribute('aria-label', text);
+    badge.setAttribute('title', text);
+
+    if (number) {
+        number.textContent = String(year);
+    }
+})();
+
 const salaryMainWorkplace =
     document.getElementById('salary-main-workplace');
 
@@ -3127,7 +3159,7 @@ function formatSalaryAZN(value) {
 
 }
 
-function updateSalaryTaxBreakdown(sector, taxableIncome, incomeTax) {
+function updateSalaryTaxBreakdown(sector, taxableIncome, incomeTax, year) {
     const hide = (row, value) => {
         if (row) {
             row.hidden = value;
@@ -3139,14 +3171,17 @@ function updateSalaryTaxBreakdown(sector, taxableIncome, incomeTax) {
     hide(salaryTaxBreakdownUpperRow, true);
 
     if (sector === 'private') {
+        const lowerRate = lifeSavingsYearTaxRate(year);
+        const lowerRateLabel = `${Math.round(lowerRate * 100)}%`;
+
         if (taxableIncome <= 2500) {
             salaryTaxBreakdownBaseAmount.textContent = formatSalaryAZN(taxableIncome);
-            salaryTaxBreakdownBaseRate.textContent = '3%';
+            salaryTaxBreakdownBaseRate.textContent = lowerRateLabel;
             salaryTaxBreakdownBaseResult.textContent = formatSalaryAZN(incomeTax);
         } else {
             salaryTaxBreakdownBaseAmount.textContent = formatSalaryAZN(2500);
-            salaryTaxBreakdownBaseRate.textContent = '3%';
-            salaryTaxBreakdownBaseResult.textContent = formatSalaryAZN(75);
+            salaryTaxBreakdownBaseRate.textContent = lowerRateLabel;
+            salaryTaxBreakdownBaseResult.textContent = formatSalaryAZN(2500 * lowerRate);
 
             const middleAmount = Math.min(taxableIncome, 8000) - 2500;
             salaryTaxBreakdownExtraAmount.textContent = formatSalaryAZN(middleAmount);
@@ -3256,7 +3291,8 @@ function getSalaryCalculation(
     mainWorkplace,
     taxExemption,
     deductionType,
-    enteredDeduction
+    enteredDeduction,
+    year
 ) {
 
     const basicExemption =
@@ -3274,16 +3310,19 @@ function getSalaryCalculation(
 
     if (sector === 'private') {
 
+        /* 2500 AZN-dək dərəcə: 2026 – 3%, 2027 – 5%, 2028 – 7%. */
+        const lowerRate = lifeSavingsYearTaxRate(year);
+
         if (taxableIncome <= 2500) {
-            incomeTax = taxableIncome * 0.03;
+            incomeTax = taxableIncome * lowerRate;
         }
 
         else if (taxableIncome <= 8000) {
-            incomeTax = 75 + (taxableIncome - 2500) * 0.10;
+            incomeTax = 2500 * lowerRate + (taxableIncome - 2500) * 0.10;
         }
 
         else {
-            incomeTax = 625 + (taxableIncome - 8000) * 0.14;
+            incomeTax = 2500 * lowerRate + 550 + (taxableIncome - 8000) * 0.14;
         }
 
     }
@@ -3353,7 +3392,8 @@ function findGrossFromNet(targetNet, calculationOptions) {
             calculationOptions.mainWorkplace,
             calculationOptions.taxExemption,
             calculationOptions.deductionType,
-            calculationOptions.enteredDeduction
+            calculationOptions.enteredDeduction,
+            calculationOptions.year
         ).netSalary;
 
     const findInRange = (minimumGross, maximumGross) => {
@@ -3448,7 +3488,8 @@ function calculateSalaryTaxOnly() {
         mainWorkplace: salaryMainWorkplace.checked,
         taxExemption,
         deductionType: salaryDeductionType.value,
-        enteredDeduction
+        enteredDeduction,
+        year: Number(salaryYear?.value) || defaultTaxYear()
     };
 
     const gross = salaryCalculationMode.value === 'net'
@@ -3499,7 +3540,8 @@ function calculateSalaryTaxOnly() {
         calculationOptions.mainWorkplace,
         calculationOptions.taxExemption,
         calculationOptions.deductionType,
-        calculationOptions.enteredDeduction
+        calculationOptions.enteredDeduction,
+        calculationOptions.year
     );
 
 
@@ -3545,7 +3587,8 @@ function calculateSalaryTaxOnly() {
     updateSalaryTaxBreakdown(
         calculationOptions.sector,
         taxableIncome,
-        incomeTax
+        incomeTax,
+        calculationOptions.year
     );
 
     if (salaryOtherDeductionResult) {
@@ -3604,6 +3647,10 @@ if (salaryCalculationMode) {
 
 if (salaryTaxSector) {
     salaryTaxSector.addEventListener('change', calculateSalaryTaxOnly);
+}
+
+if (salaryYear) {
+    salaryYear.addEventListener('change', calculateSalaryTaxOnly);
 }
 
 if (salaryMainWorkplace) {
@@ -4023,6 +4070,10 @@ const lifeSavingsMode =
     document.getElementById('life-savings-mode');
 const lifeSavingsYear =
     document.getElementById('life-savings-year');
+
+if (lifeSavingsYear) {
+    lifeSavingsYear.value = String(defaultTaxYear());
+}
 const lifeSavingsSector =
     document.getElementById('life-savings-sector');
 const lifeSavingsWorkplace =
