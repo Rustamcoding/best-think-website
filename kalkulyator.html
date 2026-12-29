@@ -2592,6 +2592,12 @@ href="style.css?v=20261224-logo"
             gap: 18px;
         }
 
+        @media (min-width: 900px) {
+            #salary-calculator-panel .salary-input-grid {
+                grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.25fr) minmax(0, .75fr);
+            }
+        }
+
         .salary-calculator-card .amount-input .salary-calculation-mode {
             width: 108px;
             flex: 0 0 108px;
@@ -4329,6 +4335,43 @@ href="style.css?v=20261224-logo"
 
                     </div>
 
+                    <div class="form-group">
+
+                        <div class="salary-field-label">
+
+                            <label for="salary-year">
+                                Hesablama ili
+                            </label>
+
+                            <details class="salary-sector-info">
+
+                                <summary
+                                    aria-label="Hesablama ili haqqında məlumat"
+                                    title="Hesablama ili haqqında məlumat"
+                                >
+                                    i
+                                </summary>
+
+                                <div class="salary-sector-info-panel">
+
+                                    <strong>Hesablama ili</strong>
+
+                                    <p>İllər üzrə vergi dərəcələri dəyişdiyi üçün hesablama nəticəsi fərqli ola bilər.</p>
+
+                                </div>
+
+                            </details>
+
+                        </div>
+
+                        <select id="salary-year">
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+                            <option value="2028">2028</option>
+                        </select>
+
+                    </div>
+
 
                 </div>
 
@@ -5808,7 +5851,7 @@ href="style.css?v=20261224-logo"
 
 
 <script src="assets/xlsx-js-style.bundle.js"></script>
-<script src="script.js?v=20261224-logo"></script>
+<script src="script.js?v=20261229-il"></script>
 </body>
 
 </html>
